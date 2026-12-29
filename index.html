@@ -178,6 +178,22 @@
       color: var(--accent);
     }
 
+    /* ===== TAB SWITCH SLIDE-UP STAGGER ===== */
+    @keyframes cardSlideUp {
+      from {
+        opacity: 0;
+        margin-top: 70px;
+      }
+      to {
+        opacity: 1;
+        margin-top: 0;
+      }
+    }
+
+    .card.enter {
+      animation: cardSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
     /* ===== STACKED CARD CAROUSEL ===== */
     .carousel-section {
       position: relative;
@@ -455,11 +471,18 @@
         card.href = item.link;
         card.target = item.link !== "#" ? "_blank" : "_self";
         card.rel = "noopener";
-        card.className = "card";
+        card.className = "card enter";
+        card.style.animationDelay = `${index * 85}ms`;
         card.innerHTML = `
           <img src="${item.img}" alt="${item.title}" />
           <div class="card-caption">${item.title}</div>
         `;
+
+        // Remove .enter class after animation finishes so carousel transitions stay smooth
+        card.addEventListener("animationend", () => {
+          card.classList.remove("enter");
+          card.style.animationDelay = "";
+        }, { once: true });
 
         card.addEventListener("click", (e) => {
           if (index !== activeIndex) {
