@@ -3,18 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Irhan Prabasukma — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Cursor-Tracking Alien UFO</title>
   <style>
-    :root {
-      --bg: #010201;
-      --accent: #f3ef56;
-      --muted: #8a8a8a;
-      --card-radius: 22px;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -22,424 +12,175 @@
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--accent);
-      font-family: 'Poppins', sans-serif;
+      background-color: #010201;
       min-height: 100vh;
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 40px 24px 80px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
     }
 
-    /* ===== HEADER ===== */
-    header {
-      width: 100%;
-      max-width: 1200px;
+    /* 3D perspective stage */
+    .ufo-stage {
+      perspective: 900px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* Outer wrapper handles fluid floating motion */
+    .ufo-float {
+      animation: hoverFloat 4.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Inner wrapper rotates and tilts smoothly toward cursor */
+    .ufo-tracker {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-bottom: 40px;
+      display: inline-block;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
-    .brand-name {
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      line-height: 1.2;
-    }
-
-    .contact-links {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      font-weight: 400;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .contact-links a {
-      color: var(--accent);
-      text-decoration: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .contact-links a:hover {
-      opacity: 0.75;
-      text-decoration: underline;
-    }
-
-    .resume-btn {
-      position: absolute;
-      right: 0;
-      top: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 18px;
-      border: 1.5px solid var(--accent);
-      border-radius: 999px;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .resume-btn:hover {
-      background: var(--accent);
-      color: var(--bg);
-    }
-
-    /* ===== HERO FLOWER ===== */
-    .hero-flower-wrap {
-      margin: 10px 0 48px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-    }
-
-    .hero-flower {
-      /* Bigger hero size */
-      width: min(680px, 92vw);
+    .ufo-img {
+      width: min(360px, 72vw);
       height: auto;
       display: block;
-      transform-origin: center center;
-
-      /* Default: closed / tucked grayscale bud */
-      filter: grayscale(100%) contrast(1.05);
-      transform: scale(0.78) rotate(-14deg);
-
-      /* Smooth springy bloom on hover + smooth return */
-      transition:
-        filter 0.7s ease,
-        transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
-      will-change: transform, filter;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 20px 35px rgba(138, 108, 255, 0.25));
     }
 
-    .hero-flower-wrap:hover .hero-flower {
-      /* On hover: blooms large into full color + gentle sway */
-      filter: grayscale(0%) contrast(1.08) drop-shadow(0 0 42px rgba(243, 239, 86, 0.25));
-      transform: scale(1.06) rotate(0deg);
-      animation: flowerBloomSway 3.6s ease-in-out 0.9s infinite;
+    /* Optional: glowing pupil dot that tracks the cursor inside the front circle */
+    .eye-track {
+      position: absolute;
+      /* Fine-tune these two values to sit right inside the alien's front oval/eye */
+      left: 44.2%;
+      top: 42.6%;
+      width: 10px;
+      height: 10px;
+      background: radial-gradient(circle at 35% 35%, #f3ef56, #8ef57a 60%, #010201 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(243, 239, 86, 0.8);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0.9;
     }
 
-    @keyframes flowerBloomSway {
+    /* Subtle rotating saucer ring shadow underneath */
+    .ufo-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 18%;
+      width: 48%;
+      height: 18px;
+      background: radial-gradient(ellipse at center, rgba(142, 118, 255, 0.45), transparent 70%);
+      transform: translateX(-50%);
+      filter: blur(6px);
+      animation: pulseGlow 4.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes hoverFloat {
       0%, 100% {
-        transform: scale(1.06) rotate(0deg);
+        transform: translateY(0px) rotate(-1.5deg);
       }
       50% {
-        transform: scale(1.1) rotate(3deg);
+        transform: translateY(-18px) rotate(1.5deg);
       }
     }
-    /* ===== CATEGORY TABS ===== */
-    .tabs {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: clamp(24px, 6vw, 72px);
-      margin-bottom: 42px;
-      flex-wrap: wrap;
-    }
 
-    .tab-btn {
-      background: none;
-      border: none;
-      font-family: inherit;
-      font-size: clamp(1.2rem, 2.2vw, 1.75rem);
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      transition: color 0.25s ease, transform 0.25s ease;
-    }
-
-    .tab-btn:hover {
-      color: #d6d36a;
-    }
-
-    .tab-btn.active {
-      color: var(--accent);
-    }
-
-    /* ===== STACKED CARD CAROUSEL ===== */
-    .carousel-section {
-      width: 100%;
-      max-width: 960px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .arrow-btn {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-size: 2rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      user-select: none;
-    }
-
-    .arrow-btn:hover {
-      transform: scale(1.2);
-      opacity: 0.85;
-    }
-
-    .carousel-stage {
-      position: relative;
-      width: 100%;
-      max-width: 680px;
-      height: 310px;
-      margin: 0 auto;
-    }
-
-    .card {
-      position: absolute;
-      top: 50%;
-      left: 0;
-      width: 260px;
-      height: 260px;
-      border-radius: var(--card-radius);
-      overflow: hidden;
-      background-color: #a4ab69;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-      cursor: pointer;
-      transform-origin: center left;
-      transition:
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.45s ease,
-        filter 0.45s ease,
-        z-index 0.1s;
-    }
-
-    .card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Active front card: full color */
-    .card.pos-0 {
-      transform: translate(0px, -50%) scale(1.06);
-      z-index: 4;
-      opacity: 1;
-      filter: grayscale(0%);
-    }
-
-    /* Stacked behind cards: grayscale & stepped back */
-    .card.pos-1 {
-      transform: translate(155px, -50%) scale(0.92);
-      z-index: 3;
-      opacity: 1;
-      filter: grayscale(100%) brightness(0.92);
-    }
-
-    .card.pos-2 {
-      transform: translate(295px, -50%) scale(0.8);
-      z-index: 2;
-      opacity: 0.95;
-      filter: grayscale(100%) brightness(0.85);
-    }
-
-    .card.pos-3 {
-      transform: translate(420px, -50%) scale(0.68);
-      z-index: 1;
-      opacity: 0.85;
-      filter: grayscale(100%) brightness(0.75);
-    }
-
-    .card.pos-hidden {
-      transform: translate(480px, -50%) scale(0.55);
-      z-index: 0;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    /* Hover caption on active card */
-    .card-caption {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 14px 16px;
-      background: linear-gradient(transparent, rgba(1, 2, 1, 0.88));
-      color: var(--accent);
-      font-size: 0.85rem;
-      font-weight: 600;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .card.pos-0:hover .card-caption {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
-      .resume-btn {
-        position: static;
-        margin-top: 16px;
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 0.65;
       }
-
-      .carousel-stage {
-        height: 240px;
-        max-width: 280px;
+      50% {
+        transform: translateX(-50%) scale(0.8);
+        opacity: 0.35;
       }
-
-      .card {
-        width: 210px;
-        height: 210px;
-      }
-
-      .card.pos-1 { transform: translate(35px, -50%) scale(0.9); }
-      .card.pos-2 { transform: translate(65px, -50%) scale(0.8); }
-      .card.pos-3 { transform: translate(90px, -50%) scale(0.7); opacity: 0.5; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
-  <header>
-    <h1 class="brand-name">IRHAN PRABASUKMA</h1>
-    <div class="contact-links">
-      <a href="mailto:irhanprabasukma@gmail.com">irhanprabasukma@gmail.com</a>
-      <span>|</span>
-      <a href="https://www.linkedin.com/in/irhan-prabasukma/" target="_blank" rel="noopener">LinkedIn</a>
+  <div class="ufo-stage">
+    <div class="ufo-float">
+      <div class="ufo-tracker" id="ufoTracker">
+        <img src="CAPS-LIEN-COLOREd.png" alt="Alien in UFO" class="ufo-img" />
+        <div class="eye-track" id="eyeTrack"></div>
+        <div class="ufo-glow"></div>
+      </div>
     </div>
-    <!-- Replace CV_IRHAN_2027.pdf with your uploaded PDF filename -->
-    <a href="CV_IRHAN_2027.pdf" target="_blank" rel="noopener" class="resume-btn">
-      Resume &#8599;
-    </a>
-  </header>
-
-  <!-- Hero Flower (Grayscale -> Color Bloom on Hover) -->
-  <div class="hero-flower-wrap" title="Hover to bloom">
-    <img src="FLAWAH.png" alt="Irhan Prabasukma Flower Illustration" class="hero-flower" />
   </div>
 
-  <!-- Category Tabs -->
-  <nav class="tabs" aria-label="Portfolio categories">
-    <button class="tab-btn active" data-category="illustration">Illustration</button>
-    <button class="tab-btn" data-category="layout">Layout Design</button>
-    <button class="tab-btn" data-category="icon">Icon Design</button>
-  </nav>
-
-  <!-- Stacked Card Carousel -->
-  <section class="carousel-section" aria-label="Project showcase">
-    <button class="arrow-btn" id="prevBtn" aria-label="Previous project">&#8249;</button>
-
-    <div class="carousel-stage" id="carouselStage"></div>
-
-    <button class="arrow-btn" id="nextBtn" aria-label="Next project">&#8250;</button>
-  </section>
-
   <script>
-    // ===== UPDATE YOUR PROJECT IMAGES & TITLES HERE =====
-    const portfolioData = {
-      illustration: [
-        { title: "Editorial Illustration — Sustainability", img: "work-illu-1.png", link: "#" },
-        { title: "Terre des Hommes Netherlands", img: "work-illu-2.png", link: "#" },
-        { title: "UNDP Accelerator Lab Cover", img: "work-illu-3.png", link: "#" },
-        { title: "Kemendikbudristek Book Art", img: "work-illu-4.png", link: "#" }
-      ],
-      layout: [
-        { title: "UNDP 3-Year Report (2021–2024)", img: "work-layout-1.png", link: "#" },
-        { title: "INFID — Blended Finance", img: "work-layout-2.png", link: "#" },
-        { title: "Artist Changemakers Book", img: "work-layout-3.png", link: "#" },
-        { title: "GNA Annual Prospectus", img: "work-layout-4.png", link: "#" }
-      ],
-      icon: [
-        { title: "Custom Editorial Icon Set", img: "work-icon-1.png", link: "#" },
-        { title: "Green Network Asia UI Icons", img: "work-icon-2.png", link: "#" },
-        { title: "Sustainability Badge Pack", img: "work-icon-3.png", link: "#" },
-        { title: "Minimal Line Icon System", img: "work-icon-4.png", link: "#" }
-      ]
-    };
+    const tracker = document.getElementById("ufoTracker");
+    const eye = document.getElementById("eyeTrack");
 
-    let currentCategory = "illustration";
-    let activeIndex = 0;
+    // Target values (where the cursor wants it to go)
+    let targetX = 0;
+    let targetY = 0;
+    let targetRotX = 0;
+    let targetRotY = 0;
+    let targetRotZ = 0;
 
-    const stage = document.getElementById("carouselStage");
-    const tabBtns = document.querySelectorAll(".tab-btn");
+    // Current values (smoothly interpolated for fluid motion)
+    let currentX = 0;
+    let currentY = 0;
+    let currentRotX = 0;
+    let currentRotY = 0;
+    let currentRotZ = 0;
 
-    function renderCards() {
-      const items = portfolioData[currentCategory];
-      stage.innerHTML = "";
+    // Track mouse position across the whole screen
+    window.addEventListener("mousemove", (e) => {
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
 
-      items.forEach((item, index) => {
-        const card = document.createElement("a");
-        card.href = item.link;
-        card.className = "card";
-        card.innerHTML = `
-          <img src="${item.img}" alt="${item.title}" />
-          <div class="card-caption">${item.title}</div>
-        `;
+      // Normalized cursor position from -1 to 1
+      const normX = (e.clientX - centerX) / centerX;
+      const normY = (e.clientY - centerY) / centerY;
 
-        // Clicking a stacked card brings it to the front
-        card.addEventListener("click", (e) => {
-          if (index !== activeIndex) {
-            e.preventDefault();
-            activeIndex = index;
-            updatePositions();
-          }
-        });
+      // 3D tilt + slight spin/banking like a flying saucer
+      targetRotY = normX * 26;     // Turn left/right toward cursor
+      targetRotX = -normY * 18;    // Pitch up/down toward cursor
+      targetRotZ = normX * 10;     // Bank/rotate sideways smoothly
 
-        stage.appendChild(card);
-      });
+      // Subtle shift toward the cursor
+      targetX = normX * 28;
+      targetY = normY * 18;
+    });
 
-      updatePositions();
+    // Fluid animation loop using lerp (linear interpolation)
+    function animate() {
+      const ease = 0.07; // Lower = smoother/more fluid lag, Higher = snappier
+
+      currentX += (targetX - currentX) * ease;
+      currentY += (targetY - currentY) * ease;
+      currentRotX += (targetRotX - currentRotX) * ease;
+      currentRotY += (targetRotY - currentRotY) * ease;
+      currentRotZ += (targetRotZ - currentRotZ) * ease;
+
+      // Apply 3D transform to the alien + saucer
+      tracker.style.transform = `
+        translate3d(${currentX}px, ${currentY}px, 0)
+        rotateX(${currentRotX}deg)
+        rotateY(${currentRotY}deg)
+        rotateZ(${currentRotZ}deg)
+      `;
+
+      // Move the front glowing eye slightly inside the oval
+      const eyeOffsetX = currentRotY * 0.14;
+      const eyeOffsetY = -currentRotX * 0.12;
+      eye.style.transform = `translate(calc(-50% + ${eyeOffsetX}px), calc(-50% + ${eyeOffsetY}px))`;
+
+      requestAnimationFrame(animate);
     }
 
-    function updatePositions() {
-      const cards = stage.querySelectorAll(".card");
-      const total = cards.length;
-
-      cards.forEach((card, index) => {
-        const offset = (index - activeIndex + total) % total;
-        card.className = "card " + (offset < 4 ? `pos-${offset}` : "pos-hidden");
-      });
-    }
-
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      const total = portfolioData[currentCategory].length;
-      activeIndex = (activeIndex + 1) % total;
-      updatePositions();
-    });
-
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      const total = portfolioData[currentCategory].length;
-      activeIndex = (activeIndex - 1 + total) % total;
-      updatePositions();
-    });
-
-    tabBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentCategory = btn.dataset.category;
-        activeIndex = 0;
-        renderCards();
-      });
-    });
-
-    // Initial render
-    renderCards();
+    animate();
   </script>
 </body>
 </html>
