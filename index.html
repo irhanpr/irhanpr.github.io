@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cursor-Tracking Alien UFO</title>
+  <title>Interactive Alien & UFO</title>
   <style>
     * {
       box-sizing: border-box;
@@ -17,12 +17,10 @@
       display: grid;
       place-items: center;
       overflow: hidden;
-      font-family: 'Poppins', sans-serif;
     }
 
-    /* 3D perspective stage */
     .ufo-stage {
-      perspective: 900px;
+      perspective: 950px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -30,76 +28,88 @@
       height: 100vh;
     }
 
-    /* Outer wrapper handles fluid floating motion */
+    /* Fluid floating motion for the whole ship */
     .ufo-float {
-      animation: hoverFloat 4.2s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    /* Inner wrapper rotates and tilts smoothly toward cursor */
-    .ufo-tracker {
       position: relative;
-      display: inline-block;
+      width: min(380px, 78vw);
+      aspect-ratio: 1 / 1;
+      animation: hoverFloat 4.2s ease-in-out infinite;
       transform-style: preserve-3d;
       will-change: transform;
     }
 
-    .ufo-img {
-      width: min(360px, 72vw);
-      height: auto;
-      display: block;
-      user-select: none;
+    .layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
       pointer-events: none;
-      filter: drop-shadow(0 20px 35px rgba(138, 108, 255, 0.25));
+      user-select: none;
+      will-change: transform;
     }
 
-    /* Optional: glowing pupil dot that tracks the cursor inside the front circle */
+    /* Saucer sits underneath */
+    .saucer-layer {
+      z-index: 1;
+      transform-origin: 50% 62%;
+      filter: drop-shadow(0 22px 34px rgba(138, 108, 255, 0.28));
+    }
+
+    /* Alien head sits inside/above the saucer rim */
+    .head-layer {
+      z-index: 2;
+      transform-origin: 48% 52%;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Glowing eye dot that tracks inside the alien's front oval */
     .eye-track {
       position: absolute;
-      /* Fine-tune these two values to sit right inside the alien's front oval/eye */
+      z-index: 3;
+      /* Nudge these two if you want it perfectly centered on the front circle */
       left: 44.2%;
       top: 42.6%;
       width: 10px;
       height: 10px;
-      background: radial-gradient(circle at 35% 35%, #f3ef56, #8ef57a 60%, #010201 100%);
       border-radius: 50%;
-      box-shadow: 0 0 8px rgba(243, 239, 86, 0.8);
+      background: radial-gradient(circle at 35% 35%, #f3ef56, #8ef57a 60%, #010201 100%);
+      box-shadow: 0 0 10px rgba(243, 239, 86, 0.85);
       transform: translate(-50%, -50%);
       pointer-events: none;
-      opacity: 0.9;
     }
 
-    /* Subtle rotating saucer ring shadow underneath */
+    /* Soft pulsing thruster glow beneath the saucer */
     .ufo-glow {
       position: absolute;
+      z-index: 0;
       left: 50%;
-      bottom: 18%;
-      width: 48%;
+      bottom: 20%;
+      width: 44%;
       height: 18px;
-      background: radial-gradient(ellipse at center, rgba(142, 118, 255, 0.45), transparent 70%);
+      background: radial-gradient(ellipse at center, rgba(142, 118, 255, 0.5), transparent 70%);
       transform: translateX(-50%);
-      filter: blur(6px);
+      filter: blur(7px);
       animation: pulseGlow 4.2s ease-in-out infinite;
       pointer-events: none;
-      z-index: -1;
     }
 
     @keyframes hoverFloat {
       0%, 100% {
-        transform: translateY(0px) rotate(-1.5deg);
+        transform: translateY(0px);
       }
       50% {
-        transform: translateY(-18px) rotate(1.5deg);
+        transform: translateY(-18px);
       }
     }
 
     @keyframes pulseGlow {
       0%, 100% {
         transform: translateX(-50%) scale(1);
-        opacity: 0.65;
+        opacity: 0.7;
       }
       50% {
-        transform: translateX(-50%) scale(0.8);
+        transform: translateX(-50%) scale(0.78);
         opacity: 0.35;
       }
     }
@@ -108,74 +118,75 @@
 <body>
 
   <div class="ufo-stage">
-    <div class="ufo-float">
-      <div class="ufo-tracker" id="ufoTracker">
-        <img src="CAPS-LIEN-COLOREd.png" alt="Alien in UFO" class="ufo-img" />
-        <div class="eye-track" id="eyeTrack"></div>
-        <div class="ufo-glow"></div>
-      </div>
+    <div class="ufo-float" id="ufoRig">
+      <div class="ufo-glow"></div>
+      <!-- Back/bottom layer: Saucer -->
+      <img src="CAPS-LIEN-SAUCER.png" alt="UFO Saucer" class="layer saucer-layer" id="saucerLayer" />
+      <!-- Top layer: Alien head -->
+      <img src="CAPS-LIEN-HEAD.png" alt="Alien Head" class="layer head-layer" id="headLayer" />
+      <!-- Optional cursor-tracking glowing pupil -->
+      <div class="eye-track" id="eyeTrack"></div>
     </div>
   </div>
 
   <script>
-    const tracker = document.getElementById("ufoTracker");
+    const saucer = document.getElementById("saucerLayer");
+    const head = document.getElementById("headLayer");
     const eye = document.getElementById("eyeTrack");
 
-    // Target values (where the cursor wants it to go)
+    // Target cursor values (-1 to 1)
     let targetX = 0;
     let targetY = 0;
-    let targetRotX = 0;
-    let targetRotY = 0;
-    let targetRotZ = 0;
 
-    // Current values (smoothly interpolated for fluid motion)
-    let currentX = 0;
-    let currentY = 0;
-    let currentRotX = 0;
-    let currentRotY = 0;
-    let currentRotZ = 0;
+    // Smoothed values (separate ease speeds give realistic weight/lag)
+    let saucerX = 0, saucerY = 0;
+    let headX = 0, headY = 0;
 
-    // Track mouse position across the whole screen
     window.addEventListener("mousemove", (e) => {
-      const centerX = window.innerWidth / 2;
-      const centerY = window.innerHeight / 2;
-
-      // Normalized cursor position from -1 to 1
-      const normX = (e.clientX - centerX) / centerX;
-      const normY = (e.clientY - centerY) / centerY;
-
-      // 3D tilt + slight spin/banking like a flying saucer
-      targetRotY = normX * 26;     // Turn left/right toward cursor
-      targetRotX = -normY * 18;    // Pitch up/down toward cursor
-      targetRotZ = normX * 10;     // Bank/rotate sideways smoothly
-
-      // Subtle shift toward the cursor
-      targetX = normX * 28;
-      targetY = normY * 18;
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      targetX = (e.clientX - cx) / cx;
+      targetY = (e.clientY - cy) / cy;
     });
 
-    // Fluid animation loop using lerp (linear interpolation)
     function animate() {
-      const ease = 0.07; // Lower = smoother/more fluid lag, Higher = snappier
+      // Saucer moves slightly slower (feels heavier)
+      saucerX += (targetX - saucerX) * 0.055;
+      saucerY += (targetY - saucerY) * 0.055;
 
-      currentX += (targetX - currentX) * ease;
-      currentY += (targetY - currentY) * ease;
-      currentRotX += (targetRotX - currentRotX) * ease;
-      currentRotY += (targetRotY - currentRotY) * ease;
-      currentRotZ += (targetRotZ - currentRotZ) * ease;
+      // Head responds a bit faster (feels alive and alert)
+      headX += (targetX - headX) * 0.095;
+      headY += (targetY - headY) * 0.095;
 
-      // Apply 3D transform to the alien + saucer
-      tracker.style.transform = `
-        translate3d(${currentX}px, ${currentY}px, 0)
-        rotateX(${currentRotX}deg)
-        rotateY(${currentRotY}deg)
-        rotateZ(${currentRotZ}deg)
+      // Saucer: tilts, banks, and rotates smoothly in 3D
+      const sRotY = saucerX * 26;
+      const sRotX = -saucerY * 18;
+      const sRotZ = saucerX * 14;
+      saucer.style.transform = `
+        translate3d(${saucerX * 18}px, ${saucerY * 12}px, 0)
+        rotateX(${sRotX}deg)
+        rotateY(${sRotY}deg)
+        rotateZ(${sRotZ}deg)
       `;
 
-      // Move the front glowing eye slightly inside the oval
-      const eyeOffsetX = currentRotY * 0.14;
-      const eyeOffsetY = -currentRotX * 0.12;
-      eye.style.transform = `translate(calc(-50% + ${eyeOffsetX}px), calc(-50% + ${eyeOffsetY}px))`;
+      // Alien Head: stronger parallax + leans toward cursor independently
+      const hRotY = headX * 32;
+      const hRotX = -headY * 20;
+      const hRotZ = headX * 8;
+      head.style.transform = `
+        translate3d(${headX * 30}px, ${headY * 18}px, 30px)
+        rotateX(${hRotX}deg)
+        rotateY(${hRotY}deg)
+        rotateZ(${hRotZ}deg)
+      `;
+
+      // Glowing eye tracks along with the head + extra micro-offset
+      eye.style.transform = `
+        translate(
+          calc(-50% + ${headX * 34}px),
+          calc(-50% + ${headY * 22}px)
+        )
+      `;
 
       requestAnimationFrame(animate);
     }
