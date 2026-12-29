@@ -100,7 +100,7 @@
 
     /* ===== HERO FLOWER ===== */
     .hero-flower-wrap {
-      margin: 20px 0 60px;
+      margin: 10px 0 48px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -108,24 +108,38 @@
     }
 
     .hero-flower {
-      width: min(520px, 85vw);
+      /* Bigger hero size */
+      width: min(680px, 92vw);
       height: auto;
       display: block;
-      /* Default: Black & white like your UI mockup */
+      transform-origin: center center;
+
+      /* Default: closed / tucked grayscale bud */
       filter: grayscale(100%) contrast(1.05);
-      transform: scale(0.96);
+      transform: scale(0.78) rotate(-14deg);
+
+      /* Smooth springy bloom on hover + smooth return */
       transition:
-        filter 0.6s ease,
-        transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        filter 0.7s ease,
+        transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
       will-change: transform, filter;
     }
 
     .hero-flower-wrap:hover .hero-flower {
-      /* On hover: blooms into full color with a gentle pop */
-      filter: grayscale(0%) contrast(1.05) drop-shadow(0 0 36px rgba(243, 239, 86, 0.22));
-      transform: scale(1.04) rotate(2deg);
+      /* On hover: blooms large into full color + gentle sway */
+      filter: grayscale(0%) contrast(1.08) drop-shadow(0 0 42px rgba(243, 239, 86, 0.25));
+      transform: scale(1.06) rotate(0deg);
+      animation: flowerBloomSway 3.6s ease-in-out 0.9s infinite;
     }
 
+    @keyframes flowerBloomSway {
+      0%, 100% {
+        transform: scale(1.06) rotate(0deg);
+      }
+      50% {
+        transform: scale(1.1) rotate(3deg);
+      }
+    }
     /* ===== CATEGORY TABS ===== */
     .tabs {
       display: flex;
