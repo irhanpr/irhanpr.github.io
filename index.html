@@ -39,38 +39,38 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 40px 24px 90px;
+      padding: 110px 48px 120px;
     }
 
     /* ===== HEADER ===== */
     header {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1680px;
       position: relative;
       z-index: 10;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 72px;
     }
 
     .brand-name {
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-size: clamp(2.8rem, 5.2vw, 4.4rem);
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: var(--accent);
-      line-height: 1.2;
+      line-height: 1.1;
     }
 
     .contact-links {
-      margin-top: 8px;
-      font-size: 0.9rem;
+      margin-top: 22px;
+      font-size: clamp(1rem, 1.45vw, 1.35rem);
       font-weight: 400;
       color: var(--accent);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 28px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -88,17 +88,17 @@
 
     .resume-btn {
       position: absolute;
-      right: 0;
-      top: 8px;
+      right: 16px;
+      top: 12px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 18px;
-      border: 1.5px solid var(--accent);
+      gap: 10px;
+      padding: 14px 30px;
+      border: 2px solid var(--accent);
       border-radius: 999px;
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 1.05rem;
       font-weight: 600;
       transition: background 0.25s ease, color 0.25s ease;
     }
@@ -108,9 +108,10 @@
       color: var(--bg);
     }
 
-    /* ===== HERO FLOWER (BIGGER + BLOOM ON HOVER) ===== */
+    /* ===== HERO FLOWER (OVERSIZED + BLOOM ON HOVER) ===== */
     .hero-flower-wrap {
-      margin: 10px 0 48px;
+      margin: 24px 0 80px;
+      width: 100%;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -120,12 +121,12 @@
     }
 
     .hero-flower {
-      width: min(680px, 92vw);
+      width: min(1150px, 94vw);
       height: auto;
       display: block;
       transform-origin: center center;
-      filter: grayscale(100%) contrast(1.05);
-      transform: scale(0.78) rotate(-14deg);
+      filter: grayscale(100%) contrast(1.06);
+      transform: scale(0.92) rotate(-8deg);
       transition:
         filter 0.7s ease,
         transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -133,17 +134,17 @@
     }
 
     .hero-flower-wrap:hover .hero-flower {
-      filter: grayscale(0%) contrast(1.08) drop-shadow(0 0 42px rgba(243, 239, 86, 0.25));
-      transform: scale(1.06) rotate(0deg);
+      filter: grayscale(0%) contrast(1.08) drop-shadow(0 0 48px rgba(243, 239, 86, 0.25));
+      transform: scale(1.05) rotate(0deg);
       animation: flowerBloomSway 3.6s ease-in-out 0.9s infinite;
     }
 
     @keyframes flowerBloomSway {
       0%, 100% {
-        transform: scale(1.06) rotate(0deg);
+        transform: scale(1.05) rotate(0deg);
       }
       50% {
-        transform: scale(1.1) rotate(3deg);
+        transform: scale(1.09) rotate(3deg);
       }
     }
 
@@ -154,8 +155,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(24px, 6vw, 72px);
-      margin-bottom: 42px;
+      gap: clamp(28px, 6vw, 84px);
+      margin-bottom: 52px;
       flex-wrap: wrap;
     }
 
@@ -163,7 +164,7 @@
       background: none;
       border: none;
       font-family: inherit;
-      font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+      font-size: clamp(1.4rem, 2.5vw, 2.1rem);
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -183,18 +184,18 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 1040px;
+      max-width: 1180px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
     }
 
     .arrow-btn {
       background: none;
       border: none;
       color: var(--accent);
-      font-size: 2.2rem;
+      font-size: 2.6rem;
       line-height: 1;
       cursor: pointer;
       padding: 12px;
@@ -213,8 +214,8 @@
     .carousel-stage {
       position: relative;
       width: 100%;
-      max-width: 780px;
-      height: 360px;
+      max-width: 880px;
+      height: 400px;
       margin: 0 auto;
     }
 
@@ -222,8 +223,8 @@
       position: absolute;
       top: 50%;
       left: 0;
-      width: 320px;
-      height: 320px;
+      width: 360px;
+      height: 360px;
       border-radius: var(--card-radius);
       overflow: hidden;
       background-color: #a4ab69;
@@ -268,28 +269,28 @@
     }
 
     .card.pos-1 {
-      transform: translate(180px, -50%) scale(0.92);
+      transform: translate(200px, -50%) scale(0.92);
       z-index: 3;
       opacity: 1;
       filter: grayscale(100%) brightness(0.92);
     }
 
     .card.pos-2 {
-      transform: translate(340px, -50%) scale(0.8);
+      transform: translate(380px, -50%) scale(0.8);
       z-index: 2;
       opacity: 0.95;
       filter: grayscale(100%) brightness(0.85);
     }
 
     .card.pos-3 {
-      transform: translate(480px, -50%) scale(0.68);
+      transform: translate(530px, -50%) scale(0.68);
       z-index: 1;
       opacity: 0.85;
       filter: grayscale(100%) brightness(0.75);
     }
 
     .card.pos-hidden {
-      transform: translate(540px, -50%) scale(0.55);
+      transform: translate(600px, -50%) scale(0.55);
       z-index: 0;
       opacity: 0;
       pointer-events: none;
@@ -298,10 +299,10 @@
     .card-caption {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 14px 16px;
-      background: linear-gradient(transparent, rgba(1, 2, 1, 0.88));
+      padding: 16px 18px;
+      background: linear-gradient(transparent, rgba(1, 2, 1, 0.9));
       color: var(--accent);
-      font-size: 0.85rem;
+      font-size: 0.95rem;
       font-weight: 600;
       opacity: 0;
       transform: translateY(8px);
@@ -366,13 +367,21 @@
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
+      body {
+        padding: 48px 20px 80px;
+      }
+
+      header {
+        margin-bottom: 40px;
+      }
+
       .resume-btn {
         position: static;
-        margin-top: 16px;
+        margin-top: 20px;
       }
 
       .carousel-stage {
-        height: 250px;
+        height: 260px;
         max-width: 280px;
       }
 
@@ -406,7 +415,7 @@
     </a>
   </header>
 
-  <!-- Hero Flower (Bigger + Grayscale -> Color Bloom on Hover) -->
+  <!-- Hero Flower (Oversized + Grayscale -> Color Bloom on Hover) -->
   <div class="hero-flower-wrap" title="Hover to bloom">
     <img src="FLAWAH.png" alt="Irhan Prabasukma Flower Illustration" class="hero-flower" />
   </div>
@@ -433,27 +442,96 @@
   </div>
 
   <script>
-    /* ===== 1. PORTFOLIO CAROUSEL DATA (UPDATE FILENAMES & LINKS HERE) ===== */
-    const portfolioData = {
+    /* ===== 1. GOOGLE SHEETS DATABASE URL ===== */
+    // Publish your sheet: File -> Share -> Publish to web -> Sheet1 -> Comma-separated values (.csv)
+    // Columns: category | name | client | file
+    const SHEET_CSV_URL = "PASTE_YOUR_PUBLISHED_CSV_URL_HERE";
+
+    // Fallback data (shown before sheet loads or if URL isn't set yet)
+    let portfolioData = {
       illustration: [
-        { title: "Editorial Illustration — Sustainability", img: "work-illu-1.png", link: "#" },
-        { title: "Terre des Hommes Netherlands", img: "work-illu-2.png", link: "#" },
-        { title: "UNDP Accelerator Lab Cover", img: "work-illu-3.png", link: "#" },
-        { title: "Kemendikbudristek Book Art", img: "work-illu-4.png", link: "#" }
+        { name: "Editorial Illustration — Sustainability", client: "Green Network Asia", file: "work-illu-1.png" },
+        { name: "Terre des Hommes Netherlands", client: "Terre des Hommes", file: "work-illu-2.png" },
+        { name: "UNDP Accelerator Lab Cover", client: "UNDP Indonesia", file: "work-illu-3.png" },
+        { name: "Kemendikbudristek Book Art", client: "Kemendikbudristek", file: "work-illu-4.png" }
       ],
       layout: [
-        { title: "UNDP 3-Year Report (2021–2024)", img: "work-layout-1.png", link: "#" },
-        { title: "INFID — Blended Finance", img: "work-layout-2.png", link: "#" },
-        { title: "Artist Changemakers Book", img: "work-layout-3.png", link: "#" },
-        { title: "GNA Annual Prospectus", img: "work-layout-4.png", link: "#" }
+        { name: "UNDP 3-Year Report (2021–2024)", client: "UNDP Indonesia", file: "work-layout-1.png" },
+        { name: "Blended Finance Publication", client: "INFID", file: "work-layout-2.png" },
+        { name: "Artist Changemakers Book", client: "", file: "work-layout-3.png" },
+        { name: "GNA Annual Prospectus", client: "Green Network Asia", file: "work-layout-4.png" }
       ],
       icon: [
-        { title: "Custom Editorial Icon Set", img: "work-icon-1.png", link: "#" },
-        { title: "Green Network Asia UI Icons", img: "work-icon-2.png", link: "#" },
-        { title: "Sustainability Badge Pack", img: "work-icon-3.png", link: "#" },
-        { title: "Minimal Line Icon System", img: "work-icon-4.png", link: "#" }
+        { name: "Custom Editorial Icon Set", client: "", file: "work-icon-1.png" },
+        { name: "Green Network Asia UI Icons", client: "Green Network Asia", file: "work-icon-2.png" },
+        { name: "Sustainability Badge Pack", client: "", file: "work-icon-3.png" },
+        { name: "Minimal Line Icon System", client: "", file: "work-icon-4.png" }
       ]
     };
+
+    // CSV parser (handles commas inside quotes)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = "", inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (c === '"') {
+          if (inQuotes && text[i + 1] === '"') { cell += '"'; i++; }
+          else { inQuotes = !inQuotes; }
+        } else if (c === ',' && !inQuotes) {
+          row.push(cell.trim()); cell = "";
+        } else if ((c === '\n' || c === '\r') && !inQuotes) {
+          if (c === '\r' && text[i + 1] === '\n') i++;
+          row.push(cell.trim());
+          if (row.some(v => v !== "")) rows.push(row);
+          row = []; cell = "";
+        } else {
+          cell += c;
+        }
+      }
+      if (cell || row.length) {
+        row.push(cell.trim());
+        rows.push(row);
+      }
+      return rows;
+    }
+
+    // Fetch live data from Google Sheets
+    async function loadPortfolioFromSheet() {
+      if (!SHEET_CSV_URL || SHEET_CSV_URL.includes("PASTE_YOUR")) {
+        renderCards();
+        return;
+      }
+
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+
+        const grouped = { illustration: [], layout: [], icon: [] };
+        for (let i = 1; i < rows.length; i++) {
+          const [rawCat = "", name = "", client = "", file = ""] = rows[i];
+          const cat = rawCat.toLowerCase().trim();
+
+          let key = "";
+          if (cat.includes("illu")) key = "illustration";
+          else if (cat.includes("layout")) key = "layout";
+          else if (cat.includes("icon")) key = "icon";
+
+          if (key && name && file) {
+            grouped[key].push({ name, client: client || "", file });
+          }
+        }
+
+        portfolioData = grouped;
+        activeIndex = 0;
+        renderCards();
+      } catch (err) {
+        console.error("Failed to load Google Sheet:", err);
+        renderCards();
+      }
+    }
 
     let currentCategory = "illustration";
     let activeIndex = 0;
@@ -462,19 +540,22 @@
     const tabBtns = document.querySelectorAll(".tab-btn");
 
     function renderCards() {
-      const items = portfolioData[currentCategory];
+      const items = portfolioData[currentCategory] || [];
       stage.innerHTML = "";
 
       items.forEach((item, index) => {
-        const card = document.createElement("a");
-        card.href = item.link;
-        card.target = item.link !== "#" ? "_blank" : "_self";
-        card.rel = "noopener";
+        const card = document.createElement("div");
         card.className = "card enter";
         card.style.animationDelay = `${index * 85}ms`;
+
+        // NDA-safe caption: omits client if left blank
+        const captionText = item.client
+          ? `${item.name} — ${item.client}`
+          : item.name;
+
         card.innerHTML = `
-          <img src="${item.img}" alt="${item.title}" />
-          <div class="card-caption">${item.title}</div>
+          <img src="${item.file}" alt="${captionText}" />
+          <div class="card-caption">${captionText}</div>
         `;
 
         card.addEventListener("animationend", () => {
@@ -482,9 +563,8 @@
           card.style.animationDelay = "";
         }, { once: true });
 
-        card.addEventListener("click", (e) => {
+        card.addEventListener("click", () => {
           if (index !== activeIndex) {
-            e.preventDefault();
             activeIndex = index;
             updatePositions();
           }
@@ -506,13 +586,15 @@
     }
 
     document.getElementById("nextBtn").addEventListener("click", () => {
-      const total = portfolioData[currentCategory].length;
+      const total = (portfolioData[currentCategory] || []).length;
+      if (!total) return;
       activeIndex = (activeIndex + 1) % total;
       updatePositions();
     });
 
     document.getElementById("prevBtn").addEventListener("click", () => {
-      const total = portfolioData[currentCategory].length;
+      const total = (portfolioData[currentCategory] || []).length;
+      if (!total) return;
       activeIndex = (activeIndex - 1 + total) % total;
       updatePositions();
     });
@@ -527,7 +609,7 @@
       });
     });
 
-    renderCards();
+    loadPortfolioFromSheet();
 
     /* ===== 2. CURSOR-FOLLOWING ALIEN & SAUCER ===== */
     const saucer = document.getElementById("saucerLayer");
