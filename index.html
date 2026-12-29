@@ -1,14 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="FAVICO_IRHAN.png" />
-  <link rel="apple-touch-icon" href="FAVICO_IRHAN.png" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Browser Tab & Link Preview Title -->
   <title>Irhan Prabasukma — Creative &amp; Multimedia Designer</title>
+  <link rel="icon" type="image/png" href="FAVICO_IRHAN.png" />
+  <link rel="apple-touch-icon" href="FAVICO_IRHAN.png" />
   <meta name="description" content="Portfolio of Irhan Prabasukma — Editorial Illustration, Publication Layout, Vector &amp; UI/UX Design." />
   <meta property="og:title" content="Irhan Prabasukma — Portfolio" />
   <meta property="og:description" content="Editorial Illustration, Publication Layout, Vector &amp; UI/UX Design." />
@@ -25,7 +24,8 @@
       --accent: #f3ef56;
       --muted: #8a8a8a;
       --card-olive: #a4ab69;
-      --card-radius: 22px;
+      --card-placeholder: #a8a8a8;
+      --card-radius: 26px;
     }
 
     * {
@@ -152,7 +152,7 @@
       align-items: center;
       justify-content: center;
       gap: clamp(24px, 5vw, 72px);
-      margin-bottom: 52px;
+      margin-bottom: 56px;
       flex-wrap: wrap;
     }
 
@@ -180,7 +180,7 @@
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 1180px;
+      max-width: 1220px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -217,13 +217,11 @@
     }
 
     .carousel-stage.is-uiux {
-      max-width: 920px;
-      height: 500px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      max-width: 1040px;
+      height: 490px;
     }
 
+    /* ===== REGULAR CARDS & PLACEHOLDER CARDS ===== */
     .card {
       position: absolute;
       top: 50%;
@@ -243,6 +241,30 @@
         z-index 0.1s;
     }
 
+    .card.is-placeholder {
+      background-color: var(--card-placeholder);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: left;
+      padding: 36px;
+      cursor: default;
+    }
+
+    .placeholder-text {
+      color: #ffffff;
+      font-size: 1.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card.is-placeholder.pos-0 .placeholder-text {
+      opacity: 1;
+    }
+
     /* ===== TAB SWITCH SLIDE-UP STAGGER ===== */
     @keyframes cardSlideUp {
       from {
@@ -256,7 +278,7 @@
     }
 
     .card.enter,
-    .laptop-mockup.enter {
+    .laptop-slide.enter {
       animation: cardSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
@@ -320,19 +342,51 @@
       transform: translateY(0);
     }
 
-    /* ===== MIKE MATAS-STYLE LAPTOP MOCKUP (UI/UX TAB) ===== */
-    .laptop-mockup {
-      width: 100%;
-      max-width: 780px;
+    /* ===== STACKED 3D LAPTOP MOCKUP CAROUSEL (UI/UX TAB) ===== */
+    .laptop-slide {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 680px;
+      max-width: 90vw;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center center;
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        filter 0.45s ease,
+        z-index 0.1s;
     }
 
-    .laptop-mockup:hover {
-      transform: translateY(-6px) scale(1.015);
+    .laptop-slide.ui-center {
+      transform: translate(-50%, -50%) scale(1.04);
+      z-index: 4;
+      opacity: 1;
+      filter: grayscale(0%) brightness(1);
+    }
+
+    .laptop-slide.ui-left {
+      transform: translate(-74%, -50%) scale(0.8);
+      z-index: 2;
+      opacity: 0.65;
+      filter: grayscale(100%) brightness(0.65);
+    }
+
+    .laptop-slide.ui-right {
+      transform: translate(-26%, -50%) scale(0.8);
+      z-index: 2;
+      opacity: 0.65;
+      filter: grayscale(100%) brightness(0.65);
+    }
+
+    .laptop-slide.ui-hidden {
+      transform: translate(-50%, -50%) scale(0.6);
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .laptop-lid {
@@ -340,21 +394,21 @@
       width: 88%;
       aspect-ratio: 16 / 10;
       background: #111;
-      border-radius: 22px 22px 6px 6px;
-      padding: 14px 14px 18px;
+      border-radius: 20px 20px 6px 6px;
+      padding: 13px 13px 16px;
       border: 3px solid #cfcfcf;
       box-shadow:
-        0 26px 60px rgba(0, 0, 0, 0.65),
+        0 26px 60px rgba(0, 0, 0, 0.72),
         inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
 
     .laptop-camera {
       position: absolute;
-      top: 5px;
+      top: 4px;
       left: 50%;
       transform: translateX(-50%);
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background: #3a3a3a;
     }
@@ -362,10 +416,13 @@
     .laptop-screen {
       width: 100%;
       height: 100%;
-      border-radius: 6px;
+      border-radius: 5px;
       overflow: hidden;
-      background: #1a1a1a;
+      background: #a8a8a8;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .laptop-screen img {
@@ -376,20 +433,27 @@
       display: block;
     }
 
+    .laptop-screen .placeholder-text {
+      opacity: 1;
+      font-size: 1.75rem;
+      text-align: center;
+      padding: 24px;
+    }
+
     .laptop-screen-caption {
       position: absolute;
       inset: auto 0 0 0;
-      padding: 18px 22px;
+      padding: 16px 20px;
       background: linear-gradient(transparent, rgba(1, 2, 1, 0.88));
       color: var(--accent);
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       opacity: 0;
       transform: translateY(8px);
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .laptop-mockup:hover .laptop-screen-caption {
+    .laptop-slide.ui-center:hover .laptop-screen-caption {
       opacity: 1;
       transform: translateY(0);
     }
@@ -397,10 +461,10 @@
     .laptop-base {
       position: relative;
       width: 100%;
-      height: 16px;
+      height: 14px;
       background: linear-gradient(180deg, #e2e2e2 0%, #9b9b9b 70%, #666666 100%);
-      border-radius: 2px 2px 16px 16px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+      border-radius: 2px 2px 14px 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
     }
 
     .laptop-base::before {
@@ -409,8 +473,8 @@
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 120px;
-      height: 6px;
+      width: 110px;
+      height: 5px;
       background: linear-gradient(180deg, #888, #b8b8b8);
       border-radius: 0 0 8px 8px;
     }
@@ -707,8 +771,20 @@
       }
 
       .carousel-stage.is-uiux {
-        height: 220px;
-        max-width: 320px;
+        height: 240px;
+        max-width: 340px;
+      }
+
+      .laptop-slide {
+        width: 290px;
+      }
+
+      .laptop-slide.ui-left {
+        transform: translate(-66%, -50%) scale(0.75);
+      }
+
+      .laptop-slide.ui-right {
+        transform: translate(-34%, -50%) scale(0.75);
       }
 
       .laptop-lid {
@@ -723,6 +799,11 @@
       .card {
         width: 220px;
         height: 220px;
+        padding: 20px;
+      }
+
+      .placeholder-text {
+        font-size: 1.25rem;
       }
 
       .card.pos-1 { transform: translate(35px, -50%) scale(0.9); }
@@ -776,7 +857,7 @@
       <button class="tab-btn" data-category="uiux">UI/UX</button>
     </nav>
 
-    <!-- Stacked Card Carousel / UI/UX Laptop Mockup -->
+    <!-- Stacked Card Carousel / Stacked 3D UI/UX Laptop Carousel -->
     <section class="carousel-section" aria-label="Project showcase">
       <button class="arrow-btn" id="prevBtn" aria-label="Previous project">&#8249;</button>
       <div class="carousel-stage" id="carouselStage"></div>
@@ -833,27 +914,12 @@
     // Categories: Illustration | Layout Design | Vector Design | UI/UX
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTi2tDSEV_udTVZ_E-ube-rJsE2IHPTCHrPgzMYC0gKNABaZ9s9zq5hITHfYpPOooEHkEO2kE7eAUog/pub?output=csv";
 
-    // Fallback data
+    // Initial data before Google Sheet loads
     let portfolioData = {
-      illustration: [
-        { name: "Editorial Illustration — Sustainability", client: "Green Network Asia", file: "work-illu-1.png", description: "Editorial illustration exploring sustainability, learning, and collective innovation." },
-        { name: "Terre des Hommes Netherlands", client: "Terre des Hommes", file: "work-illu-2.png", description: "" },
-        { name: "UNDP Accelerator Lab Cover", client: "UNDP Indonesia", file: "work-illu-3.png", description: "" },
-        { name: "Kemendikbudristek Book Art", client: "Kemendikbudristek", file: "work-illu-4.png", description: "" }
-      ],
-      layout: [
-        { name: "UNDP 3-Year Report (2021–2024)", client: "UNDP Indonesia", file: "work-layout-1.png", description: "" },
-        { name: "Blended Finance Publication", client: "INFID", file: "work-layout-2.png", description: "" },
-        { name: "Artist Changemakers Book", client: "", file: "work-layout-3.png", description: "" },
-        { name: "GNA Annual Prospectus", client: "Green Network Asia", file: "work-layout-4.png", description: "" }
-      ],
-      vector: [
-        { name: "Custom Vector System", client: "", file: "work-icon-1.png", description: "" },
-        { name: "Green Network Asia Vectors", client: "Green Network Asia", file: "work-icon-2.png", description: "" }
-      ],
-      uiux: [
-        { name: "GNA Knowledge Hub", client: "Green Network Asia", file: "work-uiux-1.png", description: "Web platform redesign for Green Network Asia Knowledge Hub." }
-      ]
+      illustration: [],
+      layout: [],
+      vector: [],
+      uiux: []
     };
 
     // CSV parser (handles commas inside quotes)
@@ -932,7 +998,24 @@
     const stage = document.getElementById("carouselStage");
     const tabBtns = document.querySelectorAll(".tab-btn");
 
-    /* ===== 2. MODAL POPUP CONTROLS + CLEAN SOFT ZOOM LENS ===== */
+    /* ===== 2. HELPER: PAD EMPTY SLOTS WITH "MORE PROJECTS COMING SOON" ===== */
+    function getDisplayItems(category, minSlots) {
+      const realItems = portfolioData[category] || [];
+      const items = realItems.map(item => ({ ...item, isPlaceholder: false }));
+
+      while (items.length < minSlots) {
+        items.push({
+          name: "More Projects Coming Soon",
+          client: "",
+          file: "",
+          description: "",
+          isPlaceholder: true
+        });
+      }
+      return items;
+    }
+
+    /* ===== 3. MODAL POPUP CONTROLS + CLEAN SOFT ZOOM LENS ===== */
     const modalOverlay = document.getElementById("projectModal");
     const modalCloseBtn = document.getElementById("modalCloseBtn");
     const modalTitle = document.getElementById("modalTitle");
@@ -941,6 +1024,8 @@
     const modalGallery = document.getElementById("modalGallery");
 
     function openProjectModal(item) {
+      if (item.isPlaceholder || !item.file) return;
+
       modalTitle.textContent = item.name;
 
       if (item.client) {
@@ -1022,52 +1107,81 @@
       }
     });
 
-    /* ===== 3. CAROUSEL / LAPTOP MOCKUP RENDERING ===== */
+    /* ===== 4. CAROUSEL / STACKED 3D LAPTOP RENDERING ===== */
     function renderCards() {
-      const items = portfolioData[currentCategory] || [];
       stage.innerHTML = "";
 
       if (currentCategory === "uiux") {
         stage.classList.add("is-uiux");
-        if (!items.length) return;
+        const items = getDisplayItems("uiux", 3);
 
-        const item = items[activeIndex % items.length];
-        const coverImg = item.file.split(",")[0].trim();
-        const captionText = item.client ? `${item.name} — ${item.client}` : item.name;
+        items.forEach((item, index) => {
+          const slide = document.createElement("div");
+          slide.className = "laptop-slide enter";
+          slide.style.animationDelay = `${index * 85}ms`;
 
-        const laptop = document.createElement("div");
-        laptop.className = "laptop-mockup enter";
-        laptop.innerHTML = `
-          <div class="laptop-lid">
-            <div class="laptop-camera"></div>
-            <div class="laptop-screen">
+          let screenContent = "";
+          if (item.isPlaceholder) {
+            screenContent = `<div class="placeholder-text">More Projects<br>Coming Soon</div>`;
+          } else {
+            const coverImg = item.file.split(",")[0].trim();
+            const captionText = item.client ? `${item.name} — ${item.client}` : item.name;
+            screenContent = `
               <img src="${coverImg}" alt="${captionText}" />
               <div class="laptop-screen-caption">${captionText}</div>
-            </div>
-          </div>
-          <div class="laptop-base"></div>
-        `;
+            `;
+          }
 
-        laptop.addEventListener("click", () => openProjectModal(item));
-        stage.appendChild(laptop);
+          slide.innerHTML = `
+            <div class="laptop-lid">
+              <div class="laptop-camera"></div>
+              <div class="laptop-screen">${screenContent}</div>
+            </div>
+            <div class="laptop-base"></div>
+          `;
+
+          slide.addEventListener("animationend", () => {
+            slide.classList.remove("enter");
+            slide.style.animationDelay = "";
+          }, { once: true });
+
+          slide.addEventListener("click", () => {
+            if (index !== activeIndex) {
+              activeIndex = index;
+              updatePositions();
+            } else if (!item.isPlaceholder) {
+              openProjectModal(item);
+            }
+          });
+
+          stage.appendChild(slide);
+        });
+
+        updatePositions();
         return;
       }
 
       stage.classList.remove("is-uiux");
+      const items = getDisplayItems(currentCategory, 4);
+
       items.forEach((item, index) => {
         const card = document.createElement("div");
-        card.className = "card enter";
+        card.className = `card enter${item.isPlaceholder ? " is-placeholder" : ""}`;
         card.style.animationDelay = `${index * 85}ms`;
 
-        const coverImg = item.file.split(",")[0].trim();
-        const captionText = item.client
-          ? `${item.name} — ${item.client}`
-          : item.name;
+        if (item.isPlaceholder) {
+          card.innerHTML = `<div class="placeholder-text">More Projects<br>Coming Soon</div>`;
+        } else {
+          const coverImg = item.file.split(",")[0].trim();
+          const captionText = item.client
+            ? `${item.name} — ${item.client}`
+            : item.name;
 
-        card.innerHTML = `
-          <img src="${coverImg}" alt="${captionText}" />
-          <div class="card-caption">${captionText}</div>
-        `;
+          card.innerHTML = `
+            <img src="${coverImg}" alt="${captionText}" />
+            <div class="card-caption">${captionText}</div>
+          `;
+        }
 
         card.addEventListener("animationend", () => {
           card.classList.remove("enter");
@@ -1078,7 +1192,7 @@
           if (index !== activeIndex) {
             activeIndex = index;
             updatePositions();
-          } else {
+          } else if (!item.isPlaceholder) {
             openProjectModal(item);
           }
         });
@@ -1090,28 +1204,45 @@
     }
 
     function updatePositions() {
+      if (currentCategory === "uiux") {
+        const slides = stage.querySelectorAll(".laptop-slide");
+        const total = slides.length;
+        slides.forEach((slide, index) => {
+          const offset = (index - activeIndex + total) % total;
+          if (offset === 0) {
+            slide.className = "laptop-slide ui-center";
+          } else if (offset === 1) {
+            slide.className = "laptop-slide ui-right";
+          } else if (offset === total - 1) {
+            slide.className = "laptop-slide ui-left";
+          } else {
+            slide.className = "laptop-slide ui-hidden";
+          }
+        });
+        return;
+      }
+
       const cards = stage.querySelectorAll(".card");
       const total = cards.length;
       cards.forEach((card, index) => {
+        const isPh = card.classList.contains("is-placeholder") ? " is-placeholder" : "";
         const offset = (index - activeIndex + total) % total;
-        card.className = "card " + (offset < 4 ? `pos-${offset}` : "pos-hidden");
+        card.className = `card${isPh} ` + (offset < 4 ? `pos-${offset}` : "pos-hidden");
       });
     }
 
     document.getElementById("nextBtn").addEventListener("click", () => {
-      const total = (portfolioData[currentCategory] || []).length;
+      const total = stage.children.length;
       if (!total) return;
       activeIndex = (activeIndex + 1) % total;
-      if (currentCategory === "uiux") renderCards();
-      else updatePositions();
+      updatePositions();
     });
 
     document.getElementById("prevBtn").addEventListener("click", () => {
-      const total = (portfolioData[currentCategory] || []).length;
+      const total = stage.children.length;
       if (!total) return;
       activeIndex = (activeIndex - 1 + total) % total;
-      if (currentCategory === "uiux") renderCards();
-      else updatePositions();
+      updatePositions();
     });
 
     tabBtns.forEach((btn) => {
@@ -1126,7 +1257,7 @@
 
     loadPortfolioFromSheet();
 
-    /* ===== 4. CURSOR-FOLLOWING ALIEN & SAUCER ===== */
+    /* ===== 5. CURSOR-FOLLOWING ALIEN & SAUCER ===== */
     const saucer = document.getElementById("saucerLayer");
     const head = document.getElementById("headLayer");
     const glow = document.getElementById("ufoGlow");
