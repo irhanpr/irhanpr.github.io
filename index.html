@@ -6,9 +6,9 @@
 
   <!-- Browser Tab & Link Preview Title -->
   <title>Irhan Prabasukma — Creative &amp; Multimedia Designer</title>
-  <meta name="description" content="Portfolio of Irhan Prabasukma — Editorial Illustration, Publication Layout, UI/UX &amp; Icon Design." />
+  <meta name="description" content="Portfolio of Irhan Prabasukma — Editorial Illustration, Publication Layout, Vector &amp; UI/UX Design." />
   <meta property="og:title" content="Irhan Prabasukma — Portfolio" />
-  <meta property="og:description" content="Editorial Illustration, Publication Layout, UI/UX &amp; Icon Design." />
+  <meta property="og:description" content="Editorial Illustration, Publication Layout, Vector &amp; UI/UX Design." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://irhanpr.github.io/" />
 
@@ -40,11 +40,21 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 110px 48px 120px;
+      padding-top: 110px;
     }
 
     body.modal-open {
       overflow: hidden;
+    }
+
+    /* ===== MAIN WRAPPER ===== */
+    .main-content {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 48px 120px;
+      flex: 1;
     }
 
     /* ===== HEADER ===== */
@@ -138,7 +148,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(28px, 6vw, 84px);
+      gap: clamp(24px, 5vw, 72px);
       margin-bottom: 52px;
       flex-wrap: wrap;
     }
@@ -147,7 +157,7 @@
       background: none;
       border: none;
       font-family: inherit;
-      font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+      font-size: clamp(1.3rem, 2.3vw, 2.05rem);
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
@@ -187,6 +197,7 @@
       justify-content: center;
       transition: transform 0.2s ease, opacity 0.2s ease;
       user-select: none;
+      flex-shrink: 0;
     }
 
     .arrow-btn:hover {
@@ -200,6 +211,14 @@
       max-width: 880px;
       height: 400px;
       margin: 0 auto;
+    }
+
+    .carousel-stage.is-uiux {
+      max-width: 920px;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .card {
@@ -233,7 +252,8 @@
       }
     }
 
-    .card.enter {
+    .card.enter,
+    .laptop-mockup.enter {
       animation: cardSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
@@ -295,6 +315,172 @@
     .card.pos-0:hover .card-caption {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* ===== MIKE MATAS-STYLE LAPTOP MOCKUP (UI/UX TAB) ===== */
+    .laptop-mockup {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .laptop-mockup:hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    .laptop-lid {
+      position: relative;
+      width: 88%;
+      aspect-ratio: 16 / 10;
+      background: #111;
+      border-radius: 22px 22px 6px 6px;
+      padding: 14px 14px 18px;
+      border: 3px solid #cfcfcf;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .laptop-camera {
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3a3a3a;
+    }
+
+    .laptop-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #1a1a1a;
+      position: relative;
+    }
+
+    .laptop-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .laptop-screen-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 22px;
+      background: linear-gradient(transparent, rgba(1, 2, 1, 0.88));
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .laptop-mockup:hover .laptop-screen-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .laptop-base {
+      position: relative;
+      width: 100%;
+      height: 16px;
+      background: linear-gradient(180deg, #e2e2e2 0%, #9b9b9b 70%, #666666 100%);
+      border-radius: 2px 2px 16px 16px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .laptop-base::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 6px;
+      background: linear-gradient(180deg, #888, #b8b8b8);
+      border-radius: 0 0 8px 8px;
+    }
+
+    /* ===== FULL-WIDTH YELLOW FOOTER ===== */
+    .site-footer {
+      width: 100%;
+      background-color: var(--accent);
+      color: #010201;
+      padding: 76px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .footer-title {
+      font-size: clamp(2.6rem, 4.8vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: #010201;
+    }
+
+    .footer-email {
+      margin-top: 20px;
+      font-size: clamp(1.1rem, 1.9vw, 1.65rem);
+      font-weight: 700;
+      color: #010201;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .footer-email:hover {
+      opacity: 0.7;
+      text-decoration: underline;
+    }
+
+    .footer-socials {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .footer-socials a {
+      color: #010201;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .footer-socials a:hover {
+      transform: scale(1.15);
+      opacity: 0.75;
+    }
+
+    .footer-socials svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .footer-copy {
+      margin-top: 32px;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: rgba(1, 2, 1, 0.8);
     }
 
     /* ===== PROJECT DETAIL POPUP MODAL (BLURRED BACKDROP + EXPANDED) ===== */
@@ -414,7 +600,7 @@
       border-radius: 20px;
     }
 
-    /* ===== SOFT, BIGGER HOVER ZOOM LENS ===== */
+    /* ===== SOFT, BIGGER, CLEAN HOVER ZOOM LENS ===== */
     .zoom-lens {
       position: absolute;
       width: 300px;
@@ -501,7 +687,11 @@
 
     @media (max-width: 768px) {
       body {
-        padding: 48px 20px 80px;
+        padding-top: 48px;
+      }
+
+      .main-content {
+        padding: 0 20px 80px;
       }
 
       header {
@@ -511,6 +701,20 @@
       .carousel-stage {
         height: 260px;
         max-width: 280px;
+      }
+
+      .carousel-stage.is-uiux {
+        height: 220px;
+        max-width: 320px;
+      }
+
+      .laptop-lid {
+        padding: 8px 8px 10px;
+        border-radius: 14px 14px 4px 4px;
+      }
+
+      .laptop-base {
+        height: 10px;
       }
 
       .card {
@@ -545,34 +749,60 @@
 </head>
 <body>
 
-  <!-- Header -->
-  <header>
-    <h1 class="brand-name">IRHAN PRABASUKMA</h1>
-    <div class="contact-links">
-      <a href="mailto:irhanprabasukma@gmail.com">irhanprabasukma@gmail.com</a>
-      <span>|</span>
-      <a href="https://www.linkedin.com/in/irhan-prabasukma/" target="_blank" rel="noopener">LinkedIn</a>
+  <main class="main-content">
+    <!-- Header -->
+    <header>
+      <h1 class="brand-name">IRHAN PRABASUKMA</h1>
+      <div class="contact-links">
+        <a href="mailto:irhanprabasukma@gmail.com">irhanprabasukma@gmail.com</a>
+        <span>|</span>
+        <a href="https://www.linkedin.com/in/irhan-prabasukma/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </header>
+
+    <!-- Hero Flower (Oversized + Grayscale -> Color Bloom on Hover) -->
+    <div class="hero-flower-wrap" title="Hover to bloom">
+      <img src="FLAWAH.png" alt="Irhan Prabasukma Flower Illustration" class="hero-flower" />
     </div>
-  </header>
 
-  <!-- Hero Flower (Oversized + Grayscale -> Color Bloom on Hover) -->
-  <div class="hero-flower-wrap" title="Hover to bloom">
-    <img src="FLAWAH.png" alt="Irhan Prabasukma Flower Illustration" class="hero-flower" />
-  </div>
+    <!-- Category Tabs -->
+    <nav class="tabs" aria-label="Portfolio categories">
+      <button class="tab-btn active" data-category="illustration">Illustration</button>
+      <button class="tab-btn" data-category="layout">Layout Design</button>
+      <button class="tab-btn" data-category="vector">Vector</button>
+      <button class="tab-btn" data-category="uiux">UI/UX</button>
+    </nav>
 
-  <!-- Category Tabs -->
-  <nav class="tabs" aria-label="Portfolio categories">
-    <button class="tab-btn active" data-category="illustration">Illustration</button>
-    <button class="tab-btn" data-category="layout">Layout Design</button>
-    <button class="tab-btn" data-category="icon">Icon Design</button>
-  </nav>
+    <!-- Stacked Card Carousel / UI/UX Laptop Mockup -->
+    <section class="carousel-section" aria-label="Project showcase">
+      <button class="arrow-btn" id="prevBtn" aria-label="Previous project">&#8249;</button>
+      <div class="carousel-stage" id="carouselStage"></div>
+      <button class="arrow-btn" id="nextBtn" aria-label="Next project">&#8250;</button>
+    </section>
+  </main>
 
-  <!-- Stacked Card Carousel -->
-  <section class="carousel-section" aria-label="Project showcase">
-    <button class="arrow-btn" id="prevBtn" aria-label="Previous project">&#8249;</button>
-    <div class="carousel-stage" id="carouselStage"></div>
-    <button class="arrow-btn" id="nextBtn" aria-label="Next project">&#8250;</button>
-  </section>
+  <!-- Full-Width Yellow Contact Footer -->
+  <footer class="site-footer">
+    <h2 class="footer-title">Contact</h2>
+    <a href="mailto:irhanprabasukma@gmail.com" class="footer-email">irhanprabasukma@gmail.com</a>
+    <div class="footer-socials">
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/prabasukma/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+      <!-- Unsplash -->
+      <a href="https://unsplash.com/@prabasukma" target="_blank" rel="noopener" aria-label="Unsplash">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M7.5 6.75V0h9v6.75h-9zm9 3.75H24V24H0V10.5h7.5v6.75h9V10.5z"></path>
+        </svg>
+      </a>
+    </div>
+    <p class="footer-copy">All rights reserved 2026 inc Irhan</p>
+  </footer>
 
   <!-- Project Detail Popup Modal -->
   <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -596,11 +826,11 @@
 
   <script>
     /* ===== 1. GOOGLE SHEETS DATABASE URL ===== */
-    // Fixed: ends in /pub?output=csv (NOT /pubhtml)
     // Columns: category | name | client | file | description (optional)
+    // Categories: Illustration | Layout Design | Vector Design | UI/UX
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTi2tDSEV_udTVZ_E-ube-rJsE2IHPTCHrPgzMYC0gKNABaZ9s9zq5hITHfYpPOooEHkEO2kE7eAUog/pub?output=csv";
 
-    // Fallback data (shown before sheet loads or if URL fails)
+    // Fallback data
     let portfolioData = {
       illustration: [
         { name: "Editorial Illustration — Sustainability", client: "Green Network Asia", file: "work-illu-1.png", description: "Editorial illustration exploring sustainability, learning, and collective innovation." },
@@ -614,11 +844,12 @@
         { name: "Artist Changemakers Book", client: "", file: "work-layout-3.png", description: "" },
         { name: "GNA Annual Prospectus", client: "Green Network Asia", file: "work-layout-4.png", description: "" }
       ],
-      icon: [
-        { name: "Custom Editorial Icon Set", client: "", file: "work-icon-1.png", description: "" },
-        { name: "Green Network Asia UI Icons", client: "Green Network Asia", file: "work-icon-2.png", description: "" },
-        { name: "Sustainability Badge Pack", client: "", file: "work-icon-3.png", description: "" },
-        { name: "Minimal Line Icon System", client: "", file: "work-icon-4.png", description: "" }
+      vector: [
+        { name: "Custom Vector System", client: "", file: "work-icon-1.png", description: "" },
+        { name: "Green Network Asia Vectors", client: "Green Network Asia", file: "work-icon-2.png", description: "" }
+      ],
+      uiux: [
+        { name: "GNA Knowledge Hub", client: "Green Network Asia", file: "work-uiux-1.png", description: "Web platform redesign for Green Network Asia Knowledge Hub." }
       ]
     };
 
@@ -662,7 +893,7 @@
         const csvText = await res.text();
         const rows = parseCSV(csvText);
 
-        const grouped = { illustration: [], layout: [], icon: [] };
+        const grouped = { illustration: [], layout: [], vector: [], uiux: [] };
         for (let i = 1; i < rows.length; i++) {
           const [rawCat = "", name = "", client = "", file = "", description = ""] = rows[i];
           const cat = rawCat.toLowerCase().trim();
@@ -670,7 +901,8 @@
           let key = "";
           if (cat.includes("illu")) key = "illustration";
           else if (cat.includes("layout")) key = "layout";
-          else if (cat.includes("icon")) key = "icon";
+          else if (cat.includes("vector") || cat.includes("icon")) key = "vector";
+          else if (cat.includes("ui") || cat.includes("ux")) key = "uiux";
 
           if (key && name && file) {
             grouped[key].push({
@@ -697,7 +929,7 @@
     const stage = document.getElementById("carouselStage");
     const tabBtns = document.querySelectorAll(".tab-btn");
 
-    /* ===== 2. MODAL POPUP CONTROLS + SOFT ZOOM LENS ===== */
+    /* ===== 2. MODAL POPUP CONTROLS + CLEAN SOFT ZOOM LENS ===== */
     const modalOverlay = document.getElementById("projectModal");
     const modalCloseBtn = document.getElementById("modalCloseBtn");
     const modalTitle = document.getElementById("modalTitle");
@@ -708,7 +940,6 @@
     function openProjectModal(item) {
       modalTitle.textContent = item.name;
 
-      // NDA-safe client name
       if (item.client) {
         modalClient.textContent = item.client;
         modalClient.style.display = "block";
@@ -717,7 +948,6 @@
         modalClient.style.display = "none";
       }
 
-      // Optional description
       if (item.description) {
         modalDesc.textContent = item.description;
         modalDesc.style.display = "block";
@@ -726,9 +956,8 @@
         modalDesc.style.display = "none";
       }
 
-      // Support single or comma-separated image files + soft, bigger hover zoom lens
       const files = item.file.split(",").map(f => f.trim()).filter(Boolean);
-      const ZOOM_LEVEL = 1.9; // Soft zoom level (adjust 1.6 to 2.5 as you like)
+      const ZOOM_LEVEL = 1.9;
 
       modalGallery.innerHTML = "";
       files.forEach((src, i) => {
@@ -746,14 +975,8 @@
         box.appendChild(img);
         box.appendChild(lens);
 
-        box.addEventListener("mouseenter", () => {
-          lens.classList.add("active");
-        });
-
-        box.addEventListener("mouseleave", () => {
-          lens.classList.remove("active");
-        });
-
+        box.addEventListener("mouseenter", () => lens.classList.add("active"));
+        box.addEventListener("mouseleave", () => lens.classList.remove("active"));
         box.addEventListener("mousemove", (e) => {
           const rect = img.getBoundingClientRect();
           const boxRect = box.getBoundingClientRect();
@@ -796,11 +1019,38 @@
       }
     });
 
-    /* ===== 3. CAROUSEL RENDERING ===== */
+    /* ===== 3. CAROUSEL / LAPTOP MOCKUP RENDERING ===== */
     function renderCards() {
       const items = portfolioData[currentCategory] || [];
       stage.innerHTML = "";
 
+      if (currentCategory === "uiux") {
+        stage.classList.add("is-uiux");
+        if (!items.length) return;
+
+        const item = items[activeIndex % items.length];
+        const coverImg = item.file.split(",")[0].trim();
+        const captionText = item.client ? `${item.name} — ${item.client}` : item.name;
+
+        const laptop = document.createElement("div");
+        laptop.className = "laptop-mockup enter";
+        laptop.innerHTML = `
+          <div class="laptop-lid">
+            <div class="laptop-camera"></div>
+            <div class="laptop-screen">
+              <img src="${coverImg}" alt="${captionText}" />
+              <div class="laptop-screen-caption">${captionText}</div>
+            </div>
+          </div>
+          <div class="laptop-base"></div>
+        `;
+
+        laptop.addEventListener("click", () => openProjectModal(item));
+        stage.appendChild(laptop);
+        return;
+      }
+
+      stage.classList.remove("is-uiux");
       items.forEach((item, index) => {
         const card = document.createElement("div");
         card.className = "card enter";
@@ -849,14 +1099,16 @@
       const total = (portfolioData[currentCategory] || []).length;
       if (!total) return;
       activeIndex = (activeIndex + 1) % total;
-      updatePositions();
+      if (currentCategory === "uiux") renderCards();
+      else updatePositions();
     });
 
     document.getElementById("prevBtn").addEventListener("click", () => {
       const total = (portfolioData[currentCategory] || []).length;
       if (!total) return;
       activeIndex = (activeIndex - 1 + total) % total;
-      updatePositions();
+      if (currentCategory === "uiux") renderCards();
+      else updatePositions();
     });
 
     tabBtns.forEach((btn) => {
