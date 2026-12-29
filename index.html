@@ -22,7 +22,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 240px; /* Adjust size of the alien/UFO */
+      width: 240px; /* Adjust size as needed */
       aspect-ratio: 1 / 1;
       pointer-events: none;
       transform: translate(-50%, -50%);
@@ -36,6 +36,7 @@
       height: 100%;
       object-fit: contain;
       user-select: none;
+      transform-origin: center center;
       will-change: transform;
     }
 
@@ -81,7 +82,7 @@
     const head = document.getElementById("headLayer");
     const glow = document.getElementById("ufoGlow");
 
-    // Start in the center of the screen
+    // Start in the center
     let targetX = window.innerWidth / 2;
     let targetY = window.innerHeight / 2;
 
@@ -90,6 +91,11 @@
 
     let prevSaucerX = saucerX;
     let prevHeadX = headX;
+    let prevHeadY = headY;
+
+    // 1 = facing left (original drawing), -1 = flipped facing right
+    let currentFlip = 1;
+    let targetFlip = 1;
 
     window.addEventListener("mousemove", (e) => {
       targetX = e.clientX;
@@ -97,36 +103,52 @@
     });
 
     function animate() {
-      // Smoothly chase the cursor (head leads, saucer trails slightly for fluid weight)
+      // Smooth follow speeds (head leads, saucer trails slightly)
       headX += (targetX - headX) * 0.085;
       headY += (targetY - headY) * 0.085;
 
       saucerX += (targetX - saucerX) * 0.055;
       saucerY += (targetY - saucerY) * 0.055;
 
-      // Velocity used to bank/tilt naturally in the direction of movement
+      // Movement velocity
       const headVelX = headX - prevHeadX;
+      const headVelY = headY - prevHeadY;
       const saucerVelX = saucerX - prevSaucerX;
 
       prevHeadX = headX;
+      prevHeadY = headY;
       prevSaucerX = saucerX;
 
-      // Gentle hover bobbing
+      // Flip horizontally depending on whether cursor is right or left of the alien
+      if (targetX > headX + 8) {
+        targetFlip = -1; // Flip to face right
+      } else if (targetX < headX - 8) {
+        targetFlip = 1;  // Original facing left
+      }
+      // Smooth flip transition so it doesn't snap harshly
+      currentFlip += (targetFlip - currentFlip) * 0.14;
+
+      // Gentle floating bob
       const bob = Math.sin(Date.now() * 0.004) * 8;
 
-      // Move & bank the saucer
+      // Tilt upward when ascending (negative Y velocity) or downward when descending
+      const ascendTilt = Math.max(-24, Math.min(24, headVelY * 1.8));
+      const headLean = Math.max(-14, Math.min(14, headVelX * 1.2));
+
+      // Saucer follows & banks smoothly
       saucer.style.transform = `
         translate(${saucerX - 120}px, ${saucerY - 120 + bob}px)
-        rotate(${Math.max(-22, Math.min(22, saucerVelX * 2.2))}deg)
+        rotate(${Math.max(-20, Math.min(20, saucerVelX * 2.0))}deg)
       `;
 
-      // Move & lean the alien head
+      // Alien head flips smoothly left/right + pitches up when ascending
       head.style.transform = `
         translate(${headX - 120}px, ${headY - 120 + bob * 1.15}px)
-        rotate(${Math.max(-16, Math.min(16, headVelX * 1.6))}deg)
+        scaleX(${currentFlip})
+        rotate(${ascendTilt * currentFlip + headLean}deg)
       `;
 
-      // Glow follows the saucer
+      // Thruster glow follows the saucer
       glow.style.transform = `
         translate(${saucerX - 120}px, ${saucerY - 120 + bob}px)
       `;
