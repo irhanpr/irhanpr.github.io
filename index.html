@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irhan Prabasukma — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #010201;
+      --accent: #f3ef56;
+      --muted: #8a8a8a;
+      --card-radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--accent);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 24px 80px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      width: 100%;
+      max-width: 1200px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .brand-name {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .contact-links {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .contact-links a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .contact-links a:hover {
+      opacity: 0.75;
+      text-decoration: underline;
+    }
+
+    .resume-btn {
+      position: absolute;
+      right: 0;
+      top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border: 1.5px solid var(--accent);
+      border-radius: 999px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .resume-btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* ===== HERO FLOWER ===== */
+    .hero-flower-wrap {
+      margin: 20px 0 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .hero-flower {
+      width: min(520px, 85vw);
+      height: auto;
+      display: block;
+      /* Default: Black & white like your UI mockup */
+      filter: grayscale(100%) contrast(1.05);
+      transform: scale(0.96);
+      transition:
+        filter 0.6s ease,
+        transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: transform, filter;
+    }
+
+    .hero-flower-wrap:hover .hero-flower {
+      /* On hover: blooms into full color with a gentle pop */
+      filter: grayscale(0%) contrast(1.05) drop-shadow(0 0 36px rgba(243, 239, 86, 0.22));
+      transform: scale(1.04) rotate(2deg);
+    }
+
+    /* ===== CATEGORY TABS ===== */
+    .tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(24px, 6vw, 72px);
+      margin-bottom: 42px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .tab-btn:hover {
+      color: #d6d36a;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+    }
+
+    /* ===== STACKED CARD CAROUSEL ===== */
+    .carousel-section {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .arrow-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      user-select: none;
+    }
+
+    .arrow-btn:hover {
+      transform: scale(1.2);
+      opacity: 0.85;
+    }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      height: 310px;
+      margin: 0 auto;
+    }
+
+    .card {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 260px;
+      height: 260px;
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      background-color: #a4ab69;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transform-origin: center left;
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.45s ease,
+        filter 0.45s ease,
+        z-index 0.1s;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Active front card: full color */
+    .card.pos-0 {
+      transform: translate(0px, -50%) scale(1.06);
+      z-index: 4;
+      opacity: 1;
+      filter: grayscale(0%);
+    }
+
+    /* Stacked behind cards: grayscale & stepped back */
+    .card.pos-1 {
+      transform: translate(155px, -50%) scale(0.92);
+      z-index: 3;
+      opacity: 1;
+      filter: grayscale(100%) brightness(0.92);
+    }
+
+    .card.pos-2 {
+      transform: translate(295px, -50%) scale(0.8);
+      z-index: 2;
+      opacity: 0.95;
+      filter: grayscale(100%) brightness(0.85);
+    }
+
+    .card.pos-3 {
+      transform: translate(420px, -50%) scale(0.68);
+      z-index: 1;
+      opacity: 0.85;
+      filter: grayscale(100%) brightness(0.75);
+    }
+
+    .card.pos-hidden {
+      transform: translate(480px, -50%) scale(0.55);
+      z-index: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Hover caption on active card */
+    .card-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 14px 16px;
+      background: linear-gradient(transparent, rgba(1, 2, 1, 0.88));
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .card.pos-0:hover .card-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .resume-btn {
+        position: static;
+        margin-top: 16px;
+      }
+
+      .carousel-stage {
+        height: 240px;
+        max-width: 280px;
+      }
+
+      .card {
+        width: 210px;
+        height: 210px;
+      }
+
+      .card.pos-1 { transform: translate(35px, -50%) scale(0.9); }
+      .card.pos-2 { transform: translate(65px, -50%) scale(0.8); }
+      .card.pos-3 { transform: translate(90px, -50%) scale(0.7); opacity: 0.5; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1 class="brand-name">IRHAN PRABASUKMA</h1>
+    <div class="contact-links">
+      <a href="mailto:irhanprabasukma@gmail.com">irhanprabasukma@gmail.com</a>
+      <span>|</span>
+      <a href="https://www.linkedin.com/in/irhan-prabasukma/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <!-- Replace CV_IRHAN_2027.pdf with your uploaded PDF filename -->
+    <a href="CV_IRHAN_2027.pdf" target="_blank" rel="noopener" class="resume-btn">
+      Resume &#8599;
+    </a>
+  </header>
+
+  <!-- Hero Flower (Grayscale -> Color Bloom on Hover) -->
+  <div class="hero-flower-wrap" title="Hover to bloom">
+    <img src="FLAWAH.png" alt="Irhan Prabasukma Flower Illustration" class="hero-flower" />
+  </div>
+
+  <!-- Category Tabs -->
+  <nav class="tabs" aria-label="Portfolio categories">
+    <button class="tab-btn active" data-category="illustration">Illustration</button>
+    <button class="tab-btn" data-category="layout">Layout Design</button>
+    <button class="tab-btn" data-category="icon">Icon Design</button>
+  </nav>
+
+  <!-- Stacked Card Carousel -->
+  <section class="carousel-section" aria-label="Project showcase">
+    <button class="arrow-btn" id="prevBtn" aria-label="Previous project">&#8249;</button>
+
+    <div class="carousel-stage" id="carouselStage"></div>
+
+    <button class="arrow-btn" id="nextBtn" aria-label="Next project">&#8250;</button>
+  </section>
+
+  <script>
+    // ===== UPDATE YOUR PROJECT IMAGES & TITLES HERE =====
+    const portfolioData = {
+      illustration: [
+        { title: "Editorial Illustration — Sustainability", img: "work-illu-1.png", link: "#" },
+        { title: "Terre des Hommes Netherlands", img: "work-illu-2.png", link: "#" },
+        { title: "UNDP Accelerator Lab Cover", img: "work-illu-3.png", link: "#" },
+        { title: "Kemendikbudristek Book Art", img: "work-illu-4.png", link: "#" }
+      ],
+      layout: [
+        { title: "UNDP 3-Year Report (2021–2024)", img: "work-layout-1.png", link: "#" },
+        { title: "INFID — Blended Finance", img: "work-layout-2.png", link: "#" },
+        { title: "Artist Changemakers Book", img: "work-layout-3.png", link: "#" },
+        { title: "GNA Annual Prospectus", img: "work-layout-4.png", link: "#" }
+      ],
+      icon: [
+        { title: "Custom Editorial Icon Set", img: "work-icon-1.png", link: "#" },
+        { title: "Green Network Asia UI Icons", img: "work-icon-2.png", link: "#" },
+        { title: "Sustainability Badge Pack", img: "work-icon-3.png", link: "#" },
+        { title: "Minimal Line Icon System", img: "work-icon-4.png", link: "#" }
+      ]
+    };
+
+    let currentCategory = "illustration";
+    let activeIndex = 0;
+
+    const stage = document.getElementById("carouselStage");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+
+    function renderCards() {
+      const items = portfolioData[currentCategory];
+      stage.innerHTML = "";
+
+      items.forEach((item, index) => {
+        const card = document.createElement("a");
+        card.href = item.link;
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.title}" />
+          <div class="card-caption">${item.title}</div>
+        `;
+
+        // Clicking a stacked card brings it to the front
+        card.addEventListener("click", (e) => {
+          if (index !== activeIndex) {
+            e.preventDefault();
+            activeIndex = index;
+            updatePositions();
+          }
+        });
+
+        stage.appendChild(card);
+      });
+
+      updatePositions();
+    }
+
+    function updatePositions() {
+      const cards = stage.querySelectorAll(".card");
+      const total = cards.length;
+
+      cards.forEach((card, index) => {
+        const offset = (index - activeIndex + total) % total;
+        card.className = "card " + (offset < 4 ? `pos-${offset}` : "pos-hidden");
+      });
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const total = portfolioData[currentCategory].length;
+      activeIndex = (activeIndex + 1) % total;
+      updatePositions();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const total = portfolioData[currentCategory].length;
+      activeIndex = (activeIndex - 1 + total) % total;
+      updatePositions();
+    });
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.dataset.category;
+        activeIndex = 0;
+        renderCards();
+      });
+    });
+
+    // Initial render
+    renderCards();
+  </script>
+</body>
+</html>
