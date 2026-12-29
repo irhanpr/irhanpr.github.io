@@ -21,6 +21,7 @@
       --bg: #010201;
       --accent: #f3ef56;
       --muted: #8a8a8a;
+      --card-olive: #a4ab69;
       --card-radius: 22px;
     }
 
@@ -40,6 +41,10 @@
       flex-direction: column;
       align-items: center;
       padding: 110px 48px 120px;
+    }
+
+    body.modal-open {
+      overflow: hidden;
     }
 
     /* ===== HEADER ===== */
@@ -227,7 +232,7 @@
       height: 360px;
       border-radius: var(--card-radius);
       overflow: hidden;
-      background-color: #a4ab69;
+      background-color: var(--card-olive);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
       cursor: pointer;
       transform-origin: center left;
@@ -314,6 +319,120 @@
       transform: translateY(0);
     }
 
+    /* ===== PROJECT DETAIL POPUP MODAL (BLURRED BACKDROP) ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 24px;
+      background: rgba(1, 2, 1, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      background-color: var(--accent);
+      color: #010201;
+      border-radius: 30px;
+      padding: 64px 56px 56px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      transform: translateY(28px) scale(0.97);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      background: none;
+      border: none;
+      color: #010201;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 50%;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .modal-close:hover {
+      transform: scale(1.15);
+      opacity: 0.7;
+    }
+
+    .modal-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .modal-title {
+      font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      color: #010201;
+      line-height: 1.15;
+    }
+
+    .modal-client {
+      margin-top: 6px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(1, 2, 1, 0.6);
+    }
+
+    .modal-desc {
+      margin-top: 24px;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: rgba(1, 2, 1, 0.72);
+    }
+
+    .modal-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .modal-image-box {
+      width: 100%;
+      background-color: var(--card-olive);
+      border-radius: 26px;
+      overflow: hidden;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-image-box img {
+      width: 100%;
+      max-height: 620px;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+    }
+
     /* ===== CURSOR-FOLLOWING ALIEN & SAUCER ===== */
     .ufo-rig {
       position: fixed;
@@ -394,6 +513,26 @@
       .card.pos-2 { transform: translate(65px, -50%) scale(0.8); }
       .card.pos-3 { transform: translate(90px, -50%) scale(0.7); opacity: 0.5; }
 
+      .modal-overlay {
+        padding: 24px 14px;
+      }
+
+      .modal-card {
+        padding: 48px 22px 32px;
+        border-radius: 22px;
+      }
+
+      .modal-close {
+        top: 14px;
+        right: 16px;
+        font-size: 1.9rem;
+      }
+
+      .modal-image-box {
+        padding: 16px;
+        border-radius: 18px;
+      }
+
       .ufo-rig {
         display: none;
       }
@@ -434,6 +573,19 @@
     <button class="arrow-btn" id="nextBtn" aria-label="Next project">&#8250;</button>
   </section>
 
+  <!-- Project Detail Popup Modal -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close project details">&times;</button>
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Title</h2>
+        <p class="modal-client" id="modalClient"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+      </div>
+      <div class="modal-gallery" id="modalGallery"></div>
+    </div>
+  </div>
+
   <!-- Cursor-Following Alien & UFO -->
   <div class="ufo-rig" id="ufoRig" aria-hidden="true">
     <div class="ufo-glow" id="ufoGlow"></div>
@@ -444,28 +596,29 @@
   <script>
     /* ===== 1. GOOGLE SHEETS DATABASE URL ===== */
     // Publish your sheet: File -> Share -> Publish to web -> Sheet1 -> Comma-separated values (.csv)
-    // Columns: category | name | client | file
+    // Columns: category | name | client | file | description (optional)
+    // Tip: Separate multiple images in "file" with commas, e.g. img1.png, img2.png
     const SHEET_CSV_URL = "PASTE_YOUR_PUBLISHED_CSV_URL_HERE";
 
     // Fallback data (shown before sheet loads or if URL isn't set yet)
     let portfolioData = {
       illustration: [
-        { name: "Editorial Illustration — Sustainability", client: "Green Network Asia", file: "work-illu-1.png" },
-        { name: "Terre des Hommes Netherlands", client: "Terre des Hommes", file: "work-illu-2.png" },
-        { name: "UNDP Accelerator Lab Cover", client: "UNDP Indonesia", file: "work-illu-3.png" },
-        { name: "Kemendikbudristek Book Art", client: "Kemendikbudristek", file: "work-illu-4.png" }
+        { name: "Editorial Illustration — Sustainability", client: "Green Network Asia", file: "work-illu-1.png", description: "Editorial illustration exploring sustainability, learning, and collective innovation." },
+        { name: "Terre des Hommes Netherlands", client: "Terre des Hommes", file: "work-illu-2.png", description: "" },
+        { name: "UNDP Accelerator Lab Cover", client: "UNDP Indonesia", file: "work-illu-3.png", description: "" },
+        { name: "Kemendikbudristek Book Art", client: "Kemendikbudristek", file: "work-illu-4.png", description: "" }
       ],
       layout: [
-        { name: "UNDP 3-Year Report (2021–2024)", client: "UNDP Indonesia", file: "work-layout-1.png" },
-        { name: "Blended Finance Publication", client: "INFID", file: "work-layout-2.png" },
-        { name: "Artist Changemakers Book", client: "", file: "work-layout-3.png" },
-        { name: "GNA Annual Prospectus", client: "Green Network Asia", file: "work-layout-4.png" }
+        { name: "UNDP 3-Year Report (2021–2024)", client: "UNDP Indonesia", file: "work-layout-1.png", description: "" },
+        { name: "Blended Finance Publication", client: "INFID", file: "work-layout-2.png", description: "" },
+        { name: "Artist Changemakers Book", client: "", file: "work-layout-3.png", description: "" },
+        { name: "GNA Annual Prospectus", client: "Green Network Asia", file: "work-layout-4.png", description: "" }
       ],
       icon: [
-        { name: "Custom Editorial Icon Set", client: "", file: "work-icon-1.png" },
-        { name: "Green Network Asia UI Icons", client: "Green Network Asia", file: "work-icon-2.png" },
-        { name: "Sustainability Badge Pack", client: "", file: "work-icon-3.png" },
-        { name: "Minimal Line Icon System", client: "", file: "work-icon-4.png" }
+        { name: "Custom Editorial Icon Set", client: "", file: "work-icon-1.png", description: "" },
+        { name: "Green Network Asia UI Icons", client: "Green Network Asia", file: "work-icon-2.png", description: "" },
+        { name: "Sustainability Badge Pack", client: "", file: "work-icon-3.png", description: "" },
+        { name: "Minimal Line Icon System", client: "", file: "work-icon-4.png", description: "" }
       ]
     };
 
@@ -511,7 +664,7 @@
 
         const grouped = { illustration: [], layout: [], icon: [] };
         for (let i = 1; i < rows.length; i++) {
-          const [rawCat = "", name = "", client = "", file = ""] = rows[i];
+          const [rawCat = "", name = "", client = "", file = "", description = ""] = rows[i];
           const cat = rawCat.toLowerCase().trim();
 
           let key = "";
@@ -520,7 +673,12 @@
           else if (cat.includes("icon")) key = "icon";
 
           if (key && name && file) {
-            grouped[key].push({ name, client: client || "", file });
+            grouped[key].push({
+              name,
+              client: client || "",
+              file,
+              description: description || ""
+            });
           }
         }
 
@@ -539,6 +697,66 @@
     const stage = document.getElementById("carouselStage");
     const tabBtns = document.querySelectorAll(".tab-btn");
 
+    /* ===== 2. MODAL POPUP CONTROLS ===== */
+    const modalOverlay = document.getElementById("projectModal");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalClient = document.getElementById("modalClient");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalGallery = document.getElementById("modalGallery");
+
+    function openProjectModal(item) {
+      modalTitle.textContent = item.name;
+
+      // NDA-safe client name
+      if (item.client) {
+        modalClient.textContent = item.client;
+        modalClient.style.display = "block";
+      } else {
+        modalClient.textContent = "";
+        modalClient.style.display = "none";
+      }
+
+      // Optional description
+      if (item.description) {
+        modalDesc.textContent = item.description;
+        modalDesc.style.display = "block";
+      } else {
+        modalDesc.textContent = "";
+        modalDesc.style.display = "none";
+      }
+
+      // Support single or comma-separated image files
+      const files = item.file.split(",").map(f => f.trim()).filter(Boolean);
+      modalGallery.innerHTML = "";
+      files.forEach((src, i) => {
+        const box = document.createElement("div");
+        box.className = "modal-image-box";
+        box.innerHTML = `<img src="${src}" alt="${item.name} — view ${i + 1}" />`;
+        modalGallery.appendChild(box);
+      });
+
+      modalOverlay.scrollTop = 0;
+      modalOverlay.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeProjectModal() {
+      modalOverlay.classList.remove("open");
+      document.body.classList.remove("modal-open");
+    }
+
+    modalCloseBtn.addEventListener("click", closeProjectModal);
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) closeProjectModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalOverlay.classList.contains("open")) {
+        closeProjectModal();
+      }
+    });
+
+    /* ===== 3. CAROUSEL RENDERING ===== */
     function renderCards() {
       const items = portfolioData[currentCategory] || [];
       stage.innerHTML = "";
@@ -548,13 +766,13 @@
         card.className = "card enter";
         card.style.animationDelay = `${index * 85}ms`;
 
-        // NDA-safe caption: omits client if left blank
+        const coverImg = item.file.split(",")[0].trim();
         const captionText = item.client
           ? `${item.name} — ${item.client}`
           : item.name;
 
         card.innerHTML = `
-          <img src="${item.file}" alt="${captionText}" />
+          <img src="${coverImg}" alt="${captionText}" />
           <div class="card-caption">${captionText}</div>
         `;
 
@@ -567,6 +785,8 @@
           if (index !== activeIndex) {
             activeIndex = index;
             updatePositions();
+          } else {
+            openProjectModal(item);
           }
         });
 
@@ -611,7 +831,7 @@
 
     loadPortfolioFromSheet();
 
-    /* ===== 2. CURSOR-FOLLOWING ALIEN & SAUCER ===== */
+    /* ===== 4. CURSOR-FOLLOWING ALIEN & SAUCER ===== */
     const saucer = document.getElementById("saucerLayer");
     const head = document.getElementById("headLayer");
     const glow = document.getElementById("ufoGlow");
@@ -650,9 +870,9 @@
       prevSaucerX = saucerX;
 
       if (targetX > headX + 8) {
-        targetFlip = -1; // Flip right
+        targetFlip = -1;
       } else if (targetX < headX - 8) {
-        targetFlip = 1;  // Face left (original)
+        targetFlip = 1;
       }
       currentFlip += (targetFlip - currentFlip) * 0.14;
 
