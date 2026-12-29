@@ -178,22 +178,6 @@
       color: var(--accent);
     }
 
-    /* ===== TAB SWITCH SLIDE-UP STAGGER ===== */
-    @keyframes cardSlideUp {
-      from {
-        opacity: 0;
-        margin-top: 70px;
-      }
-      to {
-        opacity: 1;
-        margin-top: 0;
-      }
-    }
-
-    .card.enter {
-      animation: cardSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    }
-
     /* ===== STACKED CARD CAROUSEL ===== */
     .carousel-section {
       position: relative;
@@ -251,6 +235,22 @@
         opacity 0.45s ease,
         filter 0.45s ease,
         z-index 0.1s;
+    }
+
+    /* ===== TAB SWITCH SLIDE-UP STAGGER ===== */
+    @keyframes cardSlideUp {
+      from {
+        opacity: 0;
+        margin-top: 70px;
+      }
+      to {
+        opacity: 1;
+        margin-top: 0;
+      }
+    }
+
+    .card.enter {
+      animation: cardSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
 
     .card img {
@@ -318,7 +318,7 @@
       position: fixed;
       top: 0;
       left: 0;
-      width: 140px; /* Compact size so it flies cleanly alongside your portfolio */
+      width: 140px;
       aspect-ratio: 1 / 1;
       pointer-events: none;
       z-index: 50;
@@ -385,7 +385,6 @@
       .card.pos-2 { transform: translate(65px, -50%) scale(0.8); }
       .card.pos-3 { transform: translate(90px, -50%) scale(0.7); opacity: 0.5; }
 
-      /* Hide cursor follower on touch/mobile screens */
       .ufo-rig {
         display: none;
       }
@@ -478,7 +477,6 @@
           <div class="card-caption">${item.title}</div>
         `;
 
-        // Remove .enter class after animation finishes so carousel transitions stay smooth
         card.addEventListener("animationend", () => {
           card.classList.remove("enter");
           card.style.animationDelay = "";
