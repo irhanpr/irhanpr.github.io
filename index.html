@@ -91,28 +91,6 @@
       text-decoration: underline;
     }
 
-    .resume-btn {
-      position: absolute;
-      right: 16px;
-      top: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 30px;
-      border: 2px solid var(--accent);
-      border-radius: 999px;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 1.05rem;
-      font-weight: 600;
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .resume-btn:hover {
-      background: var(--accent);
-      color: var(--bg);
-    }
-
     /* ===== HERO FLOWER (OVERSIZED + BLOOM ON HOVER) ===== */
     .hero-flower-wrap {
       margin: 24px 0 80px;
@@ -319,7 +297,7 @@
       transform: translateY(0);
     }
 
-    /* ===== PROJECT DETAIL POPUP MODAL (BLURRED BACKDROP) ===== */
+    /* ===== PROJECT DETAIL POPUP MODAL (BLURRED BACKDROP + EXPANDED) ===== */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -345,7 +323,7 @@
     .modal-card {
       position: relative;
       width: 94vw;
-      max-width: 1480px; /* Expanded wide across the screen */
+      max-width: 1480px;
       background-color: var(--accent);
       color: #010201;
       border-radius: 30px;
@@ -415,14 +393,16 @@
     }
 
     .modal-image-box {
+      position: relative;
       width: 100%;
-      background: none; /* Removes the olive-green border/frame */
+      background: none;
       padding: 0;
       border-radius: 20px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: zoom-in;
     }
 
     .modal-image-box img {
@@ -433,7 +413,56 @@
       display: block;
       border-radius: 20px;
     }
-    
+
+    /* ===== SOFT, BIGGER HOVER ZOOM LENS ===== */
+    .zoom-lens {
+      position: absolute;
+      width: 300px;
+      height: 210px;
+      border-radius: 28px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.92);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      background-repeat: no-repeat;
+      background-color: rgba(164, 171, 105, 0.35);
+      box-shadow:
+        0 24px 56px rgba(0, 0, 0, 0.38),
+        0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+      border: 2px solid rgba(243, 239, 86, 0.55);
+      z-index: 15;
+    }
+
+    .zoom-lens.active {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .zoom-lens-icon {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 44px;
+      height: 44px;
+      background: rgba(243, 239, 86, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 50%;
+      padding: 9px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-lens-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
     /* ===== CURSOR-FOLLOWING ALIEN & SAUCER ===== */
     .ufo-rig {
       position: fixed;
@@ -486,6 +515,15 @@
     }
 
     /* ===== RESPONSIVE ===== */
+    @media (hover: none), (max-width: 768px) {
+      .zoom-lens {
+        display: none !important;
+      }
+      .modal-image-box {
+        cursor: default;
+      }
+    }
+
     @media (max-width: 768px) {
       body {
         padding: 48px 20px 80px;
@@ -493,11 +531,6 @@
 
       header {
         margin-bottom: 40px;
-      }
-
-      .resume-btn {
-        position: static;
-        margin-top: 20px;
       }
 
       .carousel-stage {
@@ -527,11 +560,6 @@
         top: 14px;
         right: 16px;
         font-size: 1.9rem;
-      }
-
-      .modal-image-box {
-        padding: 16px;
-        border-radius: 18px;
       }
 
       .ufo-rig {
@@ -593,12 +621,11 @@
 
   <script>
     /* ===== 1. GOOGLE SHEETS DATABASE URL ===== */
-    // Publish your sheet: File -> Share -> Publish to web -> Sheet1 -> Comma-separated values (.csv)
+    // Fixed: ends in /pub?output=csv (NOT /pubhtml)
     // Columns: category | name | client | file | description (optional)
-    // Tip: Separate multiple images in "file" with commas, e.g. img1.png, img2.png
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTi2tDSEV_udTVZ_E-ube-rJsE2IHPTCHrPgzMYC0gKNABaZ9s9zq5hITHfYpPOooEHkEO2kE7eAUog/pub?output=csv";
-    
-    // Fallback data (shown before sheet loads or if URL isn't set yet)
+
+    // Fallback data (shown before sheet loads or if URL fails)
     let portfolioData = {
       illustration: [
         { name: "Editorial Illustration — Sustainability", client: "Green Network Asia", file: "work-illu-1.png", description: "Editorial illustration exploring sustainability, learning, and collective innovation." },
@@ -695,7 +722,7 @@
     const stage = document.getElementById("carouselStage");
     const tabBtns = document.querySelectorAll(".tab-btn");
 
-    /* ===== 2. MODAL POPUP CONTROLS ===== */
+    /* ===== 2. MODAL POPUP CONTROLS + SOFT ZOOM LENS ===== */
     const modalOverlay = document.getElementById("projectModal");
     const modalCloseBtn = document.getElementById("modalCloseBtn");
     const modalTitle = document.getElementById("modalTitle");
@@ -724,13 +751,58 @@
         modalDesc.style.display = "none";
       }
 
-      // Support single or comma-separated image files
+      // Support single or comma-separated image files + soft, bigger hover zoom lens
       const files = item.file.split(",").map(f => f.trim()).filter(Boolean);
+      const ZOOM_LEVEL = 1.9; // Soft zoom level (adjust 1.6 to 2.5 as you like)
+
       modalGallery.innerHTML = "";
       files.forEach((src, i) => {
         const box = document.createElement("div");
         box.className = "modal-image-box";
-        box.innerHTML = `<img src="${src}" alt="${item.name} — view ${i + 1}" />`;
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `${item.name} — view ${i + 1}`;
+
+        const lens = document.createElement("div");
+        lens.className = "zoom-lens";
+        lens.style.backgroundImage = `url("${src}")`;
+
+        const iconWrap = document.createElement("div");
+        iconWrap.className = "zoom-lens-icon";
+        iconWrap.innerHTML = `<img src="Asset-1.svg" alt="" />`;
+        lens.appendChild(iconWrap);
+
+        box.appendChild(img);
+        box.appendChild(lens);
+
+        box.addEventListener("mouseenter", () => {
+          lens.classList.add("active");
+        });
+
+        box.addEventListener("mouseleave", () => {
+          lens.classList.remove("active");
+        });
+
+        box.addEventListener("mousemove", (e) => {
+          const rect = img.getBoundingClientRect();
+          const boxRect = box.getBoundingClientRect();
+
+          const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
+          const y = Math.max(0, Math.min(e.clientY - rect.top, rect.height));
+
+          lens.style.left = `${e.clientX - boxRect.left}px`;
+          lens.style.top = `${e.clientY - boxRect.top}px`;
+
+          const bgW = rect.width * ZOOM_LEVEL;
+          const bgH = rect.height * ZOOM_LEVEL;
+          lens.style.backgroundSize = `${bgW}px ${bgH}px`;
+
+          const bgX = -(x * ZOOM_LEVEL - lens.offsetWidth / 2);
+          const bgY = -(y * ZOOM_LEVEL - lens.offsetHeight / 2);
+          lens.style.backgroundPosition = `${bgX}px ${bgY}px`;
+        });
+
         modalGallery.appendChild(box);
       });
 
