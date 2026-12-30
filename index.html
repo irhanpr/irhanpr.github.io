@@ -763,33 +763,45 @@
       }
 
       .main-content {
-        padding: 0 20px 80px;
+        padding: 0 12px 80px;
       }
 
       header {
         margin-bottom: 40px;
       }
 
-      .carousel-stage {
-        height: 260px;
-        max-width: 280px;
+      .carousel-section {
+        gap: 6px;
+        position: relative;
       }
 
-      .carousel-stage.is-uiux {
-        height: 240px;
+      .arrow-btn {
+        font-size: 2.2rem;
+        padding: 8px 4px;
+        z-index: 10;
+      }
+
+      .carousel-stage {
+        height: 360px;
+        width: 100%;
         max-width: 340px;
       }
 
+      .carousel-stage.is-uiux {
+        height: 260px;
+        max-width: 360px;
+      }
+
       .laptop-slide {
-        width: 290px;
+        width: 310px;
       }
 
       .laptop-slide.ui-left {
-        transform: translate(-66%, -50%) scale(0.75);
+        transform: translate(-68%, -50%) scale(0.75);
       }
 
       .laptop-slide.ui-right {
-        transform: translate(-34%, -50%) scale(0.75);
+        transform: translate(-32%, -50%) scale(0.75);
       }
 
       .laptop-lid {
@@ -802,24 +814,27 @@
       }
 
       .card {
-        width: 220px;
-        height: 220px;
+        width: 310px;
+        height: 310px;
+        left: 50%;
         padding: 0;
         background-color: transparent;
+        transform-origin: center center;
       }
 
       .card.is-placeholder {
-        padding: 20px;
+        padding: 28px;
         background-color: var(--card-placeholder);
       }
 
       .placeholder-text {
-        font-size: 1.25rem;
+        font-size: 1.55rem;
       }
 
-      .card.pos-1 { transform: translate(35px, -50%) scale(0.9); }
-      .card.pos-2 { transform: translate(65px, -50%) scale(0.8); }
-      .card.pos-3 { transform: translate(90px, -50%) scale(0.7); opacity: 0.5; }
+      .card.pos-0 { transform: translate(-50%, -50%) scale(1); }
+      .card.pos-1 { transform: translate(-36%, -50%) scale(0.9); }
+      .card.pos-2 { transform: translate(-24%, -50%) scale(0.8); }
+      .card.pos-3 { transform: translate(-14%, -50%) scale(0.7); opacity: 0.45; }
 
       .modal-overlay {
         padding: 24px 14px;
