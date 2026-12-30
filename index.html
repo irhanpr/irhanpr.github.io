@@ -216,6 +216,18 @@
       max-width: 880px;
       height: 400px;
       margin: 0 auto;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .carousel-stage.is-dragging {
+      cursor: grabbing;
+    }
+
+    .carousel-stage img {
+      pointer-events: none;
     }
 
     .carousel-stage.is-uiux {
@@ -1270,6 +1282,65 @@
       activeIndex = (activeIndex - 1 + total) % total;
       updatePositions();
     });
+
+    /* ===== SWIPE (MOBILE) & DRAG (DESKTOP) ===== */
+    let pointerDown = false;
+    let startX = 0;
+    let dragDistance = 0;
+    let suppressClick = false;
+    const SWIPE_THRESHOLD = 45;
+
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      pointerDown = true;
+      startX = e.clientX;
+      dragDistance = 0;
+      suppressClick = false;
+      stage.classList.add("is-dragging");
+      stage.setPointerCapture(e.pointerId);
+    });
+
+    stage.addEventListener("pointermove", (e) => {
+      if (!pointerDown) return;
+      dragDistance = e.clientX - startX;
+      if (Math.abs(dragDistance) > 10) {
+        suppressClick = true;
+      }
+    });
+
+    function endDrag(e) {
+      if (!pointerDown) return;
+      pointerDown = false;
+      stage.classList.remove("is-dragging");
+      if (stage.hasPointerCapture(e.pointerId)) {
+        stage.releasePointerCapture(e.pointerId);
+      }
+
+      const total = stage.children.length;
+      if (!total) return;
+
+      if (dragDistance < -SWIPE_THRESHOLD) {
+        activeIndex = (activeIndex + 1) % total;
+        updatePositions();
+      } else if (dragDistance > SWIPE_THRESHOLD) {
+        activeIndex = (activeIndex - 1 + total) % total;
+        updatePositions();
+      }
+
+      setTimeout(() => {
+        suppressClick = false;
+      }, 60);
+    }
+
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+
+    stage.addEventListener("click", (e) => {
+      if (suppressClick) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    }, true);
 
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
